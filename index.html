@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QNA Medical — Caso Nueva EPS 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1E9DCD;--blue-dk:#17799E;--blue-deep:#0B3D5E;
+  --blue-lt:#E8F4F8;--blue-pale:#F0F7FA;
+  --green:#059669;--green-lt:#ECFDF5;
+  --amber:#D97706;--amber-lt:#FFFBEB;
+  --violet:#7C3AED;--violet-lt:#EDE9FE;
+  --red:#dc2626;--red-lt:#FEF2F2;
+  --text:#111827;--muted:#6B7280;--border:#E2E8F0;
+  --bg:#EBF2F6;--white:#FFF;--sw:220px;
+  /* dataviz categorical (validated, adjacent-pair order) */
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--s6:#008300;--s7:#4a3aa7;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh}
+
+.sb{width:var(--sw);min-height:100vh;background:var(--blue-deep);position:fixed;top:0;left:0;display:flex;flex-direction:column;z-index:100;overflow-y:auto}
+.sb-logo{padding:1.4rem 1.25rem 1.1rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.sb-logo-txt{font-size:.95rem;font-weight:800;color:white;letter-spacing:-.01em}
+.sb-logo-sub{font-size:.62rem;color:rgba(255,255,255,.45);margin-top:.15rem;text-transform:uppercase;letter-spacing:.08em}
+.sb-grp{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.11em;color:rgba(255,255,255,.3);padding:1.1rem 1.25rem .3rem}
+.sb-link{display:flex;align-items:center;gap:.6rem;padding:.46rem 1.25rem;color:rgba(255,255,255,.58);text-decoration:none;font-size:.76rem;font-weight:500;border-left:3px solid transparent;transition:all .18s}
+.sb-link:hover,.sb-link.active{color:white;background:rgba(255,255,255,.07);border-left-color:var(--blue)}
+.sb-dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0}
+.sb-foot{margin-top:auto;padding:1rem 1.25rem;border-top:1px solid rgba(255,255,255,.07);font-size:.64rem;color:rgba(255,255,255,.28);line-height:1.5}
+
+.main{margin-left:var(--sw);flex:1;min-width:0}
+
+/* HERO */
+.hero{background:linear-gradient(140deg,var(--blue-deep) 0%,#1a5f7a 55%,var(--blue-dk) 100%);color:white;padding:2.6rem 3rem 3rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.04)}
+.hero-tag{display:inline-flex;align-items:center;gap:.4rem;font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--blue);background:rgba(30,157,205,.18);padding:.27rem .78rem;border-radius:2rem;margin-bottom:1rem;position:relative;z-index:1}
+.hero h1{font-size:1.8rem;font-weight:800;line-height:1.18;letter-spacing:-.02em;margin-bottom:.5rem;position:relative;z-index:1}
+.hero-sub{font-size:.83rem;opacity:.7;margin-bottom:2rem;position:relative;z-index:1;max-width:600px;line-height:1.6}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;position:relative;z-index:1}
+.kpi{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:.95rem 1.1rem}
+.kpi-l{font-size:.63rem;text-transform:uppercase;letter-spacing:.06em;opacity:.56;margin-bottom:.28rem}
+.kpi-v{font-size:1.28rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.kpi-s{font-size:.66rem;opacity:.5;margin-top:.22rem}
+
+/* SECTIONS */
+.sec{padding:2.2rem 3rem;border-bottom:1px solid var(--border)}
+.sec-w{background:white}
+.eye{font-size:.63rem;font-weight:700;text-transform:uppercase;letter-spacing:.13em;color:var(--blue);margin-bottom:.32rem}
+.sec-title{font-size:1.38rem;font-weight:800;color:var(--blue-deep);letter-spacing:-.02em;margin-bottom:.32rem;line-height:1.2}
+.sec-sub{font-size:.82rem;color:var(--muted);margin-bottom:1.5rem;max-width:680px;line-height:1.62}
+
+.contrast-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.contrast-card{border-radius:12px;padding:1.1rem 1.3rem;border:1px solid var(--border)}
+.contrast-card.st{background:var(--blue-pale)}
+.contrast-card.ne{background:linear-gradient(150deg,var(--blue-deep),var(--blue-dk));color:white}
+.cc-tag{font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.75rem;color:var(--blue-dk)}
+.contrast-card.ne .cc-tag{color:#bfe3f2}
+.cc-row{display:flex;justify-content:space-between;align-items:baseline;padding:.4rem 0;border-bottom:1px solid rgba(0,0,0,.06);font-size:.8rem}
+.contrast-card.ne .cc-row{border-bottom:1px solid rgba(255,255,255,.15)}
+.cc-row:last-child{border-bottom:none}
+.cc-row strong{font-size:.92rem;font-weight:800}
+.note-box{background:var(--blue-pale);border:1px solid var(--border);border-radius:9px;padding:.8rem 1rem;font-size:.72rem;color:var(--muted);line-height:1.6}
+.note-box strong{color:var(--blue-deep)}
+.warn-box{background:var(--amber-lt);border:1px solid #fde68a;border-radius:9px;padding:.8rem 1rem;font-size:.72rem;color:#92400e;line-height:1.6}
+.warn-box strong{color:#78350f}
+
+.pill{display:inline-flex;align-items:center;gap:.3rem;font-size:.66rem;font-weight:700;padding:.2rem .6rem;border-radius:2rem}
+.pill-g{background:var(--green-lt);color:var(--green)}
+.pill-b{background:var(--blue-lt);color:var(--blue-dk)}
+.pill-v{background:var(--violet-lt);color:var(--violet)}
+.pill-a{background:var(--amber-lt);color:var(--amber)}
+
+/* Fase cards */
+.fase-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-bottom:1.3rem}
+.fase-card{border-radius:12px;padding:1.2rem 1.3rem;border:1px solid var(--border);background:white;position:relative;overflow:hidden}
+.fase-card.f1{border-top:3px solid var(--blue)}
+.fase-card.f2{border-top:3px solid var(--violet)}
+.fase-hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.7rem}
+.fase-name{font-size:.98rem;font-weight:800;color:var(--blue-deep)}
+.fase-desc{font-size:.68rem;color:var(--muted);margin-top:.15rem;line-height:1.5}
+.fase-kpis{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.8rem}
+.fase-kpi-l{font-size:.6rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:.15rem}
+.fase-kpi-v{font-size:1.05rem;font-weight:800;color:var(--blue-deep)}
+.fase-kpi-s{font-size:.63rem;color:var(--muted);margin-top:.1rem}
+
+/* lineas table */
+.lin-table{width:100%;border-collapse:collapse;font-size:.76rem}
+.lin-table thead th{background:var(--blue-deep);color:white;padding:.5rem .7rem;text-align:left;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.lin-table thead th:not(:first-child){text-align:right}
+.lin-table tbody td{padding:.48rem .7rem;border-bottom:1px solid var(--border)}
+.lin-table tbody td:not(:first-child){text-align:right}
+.lin-table tbody tr:nth-child(even) td{background:var(--blue-pale)}
+.lin-swatch{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:.45rem}
+.lin-table .tot-row td{background:var(--blue-lt)!important;font-weight:800;border-top:2px solid var(--blue-dk)}
+
+/* charts */
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.chart-box{background:white;border:1px solid var(--border);border-radius:12px;padding:1.2rem}
+.chart-title{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.9rem;text-align:center}
+.donut-wrap{display:flex;flex-direction:column;align-items:center;gap:1rem}
+.legend{display:flex;flex-direction:column;gap:.4rem;width:100%}
+.leg-row{display:flex;align-items:center;gap:.5rem;font-size:.71rem}
+.leg-row .lv{margin-left:auto;font-weight:700;color:var(--blue-deep);white-space:nowrap}
+.leg-sw{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+
+/* map */
+.map-grid{display:grid;grid-template-columns:1fr 460px;gap:1.6rem;align-items:start}
+.map-controls{display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap}
+.map-btn{font-size:.68rem;font-weight:700;padding:.4rem .85rem;border-radius:2rem;border:1px solid var(--border);background:white;color:var(--muted);cursor:pointer;transition:all .15s}
+.map-btn.active{background:var(--blue-deep);color:white;border-color:var(--blue-deep)}
+.map-select{font-size:.72rem;font-weight:700;padding:.42rem .7rem;border-radius:2rem;border:1px solid var(--border);background:white;color:var(--blue-deep);cursor:pointer}
+.map-svg-box{background:white;border:1px solid var(--border);border-radius:12px;padding:1rem;position:relative}
+.dept-path{stroke:white;stroke-width:.8;cursor:pointer;transition:opacity .12s}
+.dept-path:hover{opacity:.75;stroke:var(--blue-deep);stroke-width:1.5}
+.map-legend{display:flex;align-items:center;gap:.5rem;margin-top:.8rem;font-size:.65rem;color:var(--muted)}
+.map-grad{height:8px;flex:1;border-radius:4px;background:linear-gradient(to right,#E8F4F8,var(--blue-deep))}
+.map-tooltip{position:absolute;pointer-events:none;background:var(--blue-deep);color:white;font-size:.68rem;padding:.4rem .6rem;border-radius:6px;opacity:0;transition:opacity .1s;z-index:10;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.map-tooltip .tt-v{font-weight:800}
+
+.dept-table-box{background:white;border:1px solid var(--border);border-radius:12px;overflow:hidden;max-height:640px;overflow-y:auto}
+.dt-row{display:grid;grid-template-columns:1fr 66px 66px 56px;gap:.35rem;padding:.42rem .7rem;font-size:.68rem;border-bottom:1px solid var(--border);align-items:center}
+.dt-row.hd{background:var(--blue-deep);color:white;font-weight:700;font-size:.58rem;text-transform:uppercase;letter-spacing:.03em;position:sticky;top:0}
+.dt-row:not(.hd):nth-child(even){background:var(--blue-pale)}
+.dt-name{font-weight:600;display:flex;align-items:center;gap:.3rem}
+.dt-est{font-size:.55rem;background:var(--amber-lt);color:var(--amber);padding:.04rem .28rem;border-radius:2rem;font-weight:700}
+.dt-v{text-align:right;font-weight:700;color:var(--blue-deep)}
+.dt-q{text-align:right;font-weight:700;color:var(--green)}
+.dt-c{text-align:right;color:var(--muted)}
+.qna-pct-input{width:44px;text-align:right;border:1px solid var(--border);border-radius:5px;padding:.15rem .3rem;font-size:.73rem;font-weight:700;color:var(--blue-dk);background:#fff}
+.qna-pct-input:focus{outline:none;border-color:var(--blue)}
+.vq-cell{color:var(--green);font-weight:800}
+
+/* deep dive cards */
+.dive-grid{display:grid;grid-template-columns:280px 1fr;gap:1.4rem;align-items:start}
+.dive-card{border-radius:12px;padding:1.2rem;color:white;position:sticky;top:1rem}
+.dive-card.md{background:linear-gradient(150deg,#7C3AED,#5b21b6)}
+.dive-card.su{background:linear-gradient(150deg,#059669,#065f46)}
+.dive-l{font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;opacity:.75;margin-bottom:.3rem}
+.dive-v{font-size:1.55rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.15rem}
+.dive-s{font-size:.68rem;opacity:.75;margin-bottom:1rem}
+.dive-stat{background:rgba(255,255,255,.12);border-radius:8px;padding:.6rem .75rem;margin-top:.55rem}
+.dive-stat-l{font-size:.6rem;opacity:.75;margin-bottom:.1rem}
+.dive-stat-v{font-size:.95rem;font-weight:800}
+
+.serv-table{width:100%;border-collapse:collapse;font-size:.74rem}
+.serv-table thead th{padding:.45rem .65rem;text-align:left;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border-bottom:2px solid var(--border)}
+.serv-table thead th:not(:first-child){text-align:right}
+.serv-table tbody td{padding:.42rem .65rem;border-bottom:1px solid var(--border)}
+.serv-table tbody td:not(:first-child){text-align:right;font-weight:600;color:var(--blue-deep)}
+
+/* coverage sliders */
+.cov-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-bottom:1.2rem}
+.cov-box{background:white;border-radius:11px;border:1px solid var(--border);padding:1.2rem}
+.cov-box.f1{border-top:3px solid var(--blue)}
+.cov-box.f2{border-top:3px solid var(--violet)}
+.sl-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.4rem}
+.sl-lbl{font-size:.78rem;font-weight:700;color:var(--blue-deep)}
+.sl-val{font-size:1.15rem;font-weight:800}
+.sl-desc{font-size:.65rem;color:var(--muted);margin-top:.3rem;margin-bottom:.9rem}
+input[type=range]{-webkit-appearance:none;width:100%;height:5px;border-radius:3px;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:white;border:2.5px solid currentColor;box-shadow:0 1px 4px rgba(0,0,0,.12);cursor:pointer}
+.cov-result{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.9rem}
+.cov-r{background:var(--blue-pale);border-radius:8px;padding:.6rem .75rem}
+.cov-r-l{font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.15rem}
+.cov-r-v{font-size:.95rem;font-weight:800;color:var(--blue-deep)}
+.cov-total{background:linear-gradient(135deg,var(--blue-deep),var(--blue-dk));color:white;border-radius:10px;padding:1.1rem 1.3rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.cov-total-l{font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;opacity:.6;margin-bottom:.25rem}
+.cov-total-v{font-size:1.1rem;font-weight:800}
+
+.footer{padding:1.2rem 3rem;font-size:.68rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+
+@media(max-width:1100px){
+  .fase-grid,.chart-grid,.map-grid,.dive-grid,.cov-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<aside class="sb">
+  <div class="sb-logo">
+    <div class="sb-logo-txt">QNA Medical</div>
+    <div class="sb-logo-sub">Caso Nueva EPS · 2025</div>
+  </div>
+  <div class="sb-grp">Navegación</div>
+  <a href="#hero" class="sb-link"><span class="sb-dot"></span>Resumen</a>
+  <a href="#contraste" class="sb-link"><span class="sb-dot"></span>EPS modelo vs Nueva EPS</a>
+  <a href="#fases" class="sb-link"><span class="sb-dot"></span>Fase 1 y Fase 2</a>
+  <a href="#graficos" class="sb-link"><span class="sb-dot"></span>Valor y cirugías</a>
+  <a href="#mapa" class="sb-link"><span class="sb-dot"></span>Mapa por departamento</a>
+  <a href="#deportiva" class="sb-link"><span class="sb-dot"></span>Medicina deportiva</a>
+  <a href="#suministros" class="sb-link"><span class="sb-dot"></span>Suministros</a>
+  <a href="#cobertura" class="sb-link"><span class="sb-dot"></span>Cobertura por fase</a>
+  <div class="sb-foot">QNA Medical S.A.S.<br>Caso comercial Nueva EPS · 2025</div>
+</aside>
+
+<main class="main">
+
+<!-- HERO -->
+<section id="hero" class="hero">
+  <div class="hero-tag">QNA Medical · Caso comercial · Nueva EPS 2025</div>
+  <h1>Nueva EPS — dimensionamiento del mercado MAOST<br>y propuesta de expansión por fases</h1>
+  <p class="hero-sub">Estimado construido con población real de Nueva EPS por departamento (32 deptos, dato oficial ADRES/SISPRO) y el per cápita real de la EPS modelo por departamento (Radiografía MAOST 2025, con extrapolación al promedio nacional donde la EPS modelo no tiene afiliados). Incluye Material de Osteosíntesis y Suministros.</p>
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-l">Mercado total Nueva EPS</div><div class="kpi-v" id="k-total">—</div><div class="kpi-s">COP/año · osteosíntesis + suministros</div></div>
+    <div class="kpi"><div class="kpi-l">Cirugías / unidades año</div><div class="kpi-v" id="k-cant">—</div><div class="kpi-s">unidades de servicio facturadas</div></div>
+    <div class="kpi"><div class="kpi-l">Fase 1 (4 líneas core)</div><div class="kpi-v" id="k-f1">—</div><div class="kpi-s">rodilla + hombro + biológicos + fij. externa</div></div>
+    <div class="kpi"><div class="kpi-l">Fase 2 (resto + suministros)</div><div class="kpi-v" id="k-f2">—</div><div class="kpi-s">trauma, columna, deportiva, suministros...</div></div>
+  </div>
+</section>
+
+<!-- CONTRASTE EPS MODELO vs NE -->
+<section id="contraste" class="sec sec-w">
+  <div class="eye">Punto de partida</div>
+  <h2 class="sec-title">EPS modelo vs. Nueva EPS</h2>
+  <p class="sec-sub">La EPS modelo es la referencia real y validada (factura directa 2025). Nueva EPS es el estimado de este caso, escalado a su población real y ajustable por el sobrecosto que paga frente a la EPS modelo.</p>
+
+  <div class="contrast-grid">
+    <div class="contrast-card st">
+      <div class="cc-tag">◆ EPS modelo · dato real</div>
+      <div class="cc-row"><span>Afiliados</span><strong id="st-pob">—</strong></div>
+      <div class="cc-row"><span>Mercado MAOST total</span><strong id="st-valor">—</strong></div>
+      <div class="cc-row"><span>Cirugías / unidades año</span><strong id="st-cant">—</strong></div>
+      <div class="cc-row"><span>Per cápita</span><strong id="st-pc">—</strong></div>
+    </div>
+    <div class="contrast-card ne">
+      <div class="cc-tag">● Nueva EPS · estimado de este caso</div>
+      <div class="cc-row"><span>Afiliados</span><strong id="ne-pob">—</strong></div>
+      <div class="cc-row"><span>Mercado MAOST total</span><strong id="ne-valor">—</strong></div>
+      <div class="cc-row"><span>Cirugías / unidades año</span><strong id="ne-cant">—</strong></div>
+      <div class="cc-row"><span>Per cápita</span><strong id="ne-pc">—</strong></div>
+    </div>
+  </div>
+
+  <div class="cov-box" style="margin-top:1.1rem">
+    <div class="sl-row"><span class="sl-lbl">Sobrecosto Nueva EPS vs. EPS modelo</span><span class="sl-val" id="disp-oc" style="color:var(--amber)">40%</span></div>
+    <input type="range" id="sl-oc" min="0" max="100" value="40" step="5" style="accent-color:var(--amber)">
+    <div class="sl-desc">La EPS modelo negocia precios muy por debajo del mercado; el mismo volumen de procedimientos en Nueva EPS suele costar más caro. Este % ajusta <strong>todos los valores en $</strong> de Nueva EPS en todo el reporte (las cirugías no cambian). Edítalo aquí — aplica en todo el documento.</div>
+  </div>
+</section>
+
+<!-- FASES -->
+<section id="fases" class="sec">
+  <div class="eye">Categorización comercial</div>
+  <h2 class="sec-title">Fase 1 y Fase 2</h2>
+  <p class="sec-sub">Fase 1 = las 4 líneas core de reemplazo articular y biológicos. Fase 2 = el resto de líneas de osteosíntesis más suministros.</p>
+
+  <div class="fase-grid">
+    <div class="fase-card f1">
+      <div class="fase-hd">
+        <div><div class="fase-name">Fase 1 · Líneas core</div><div class="fase-desc">Reemplazo de rodilla · Reemplazo de hombro · Biológicos · Fijación externa</div></div>
+        <span class="pill pill-b">4 líneas</span>
+      </div>
+      <div class="fase-kpis">
+        <div><div class="fase-kpi-l">Valor estimado</div><div class="fase-kpi-v" id="f1-v">—</div><div class="fase-kpi-s" id="f1-vp">—</div></div>
+        <div><div class="fase-kpi-l">Cirugías estimadas</div><div class="fase-kpi-v" id="f1-c">—</div><div class="fase-kpi-s" id="f1-cp">—</div></div>
+        <div><div class="fase-kpi-l">Valor QNA (según % por línea)</div><div class="fase-kpi-v" id="f1-vq" style="color:var(--green)">—</div><div class="fase-kpi-s" id="f1-vqp">—</div></div>
+        <div><div class="fase-kpi-l">Cirugías QNA</div><div class="fase-kpi-v" id="f1-cq" style="color:var(--green)">—</div></div>
+      </div>
+      <div class="note-box" style="margin-top:.8rem">Líneas de reemplazo articular y biológicos — mayor ticket promedio por procedimiento dentro del portafolio MAOST. Ajusta el % QNA de cada línea en la tabla de abajo.</div>
+    </div>
+    <div class="fase-card f2">
+      <div class="fase-hd">
+        <div><div class="fase-name">Fase 2 · Resto de líneas + Suministros</div><div class="fase-desc">Trauma · Columna · Medicina deportiva · Cadera y otros reemplazos · Otros osteosíntesis · Suministros</div></div>
+        <span class="pill pill-v">6 líneas</span>
+      </div>
+      <div class="fase-kpis">
+        <div><div class="fase-kpi-l">Valor estimado</div><div class="fase-kpi-v" id="f2-v">—</div><div class="fase-kpi-s" id="f2-vp">—</div></div>
+        <div><div class="fase-kpi-l">Cirugías estimadas</div><div class="fase-kpi-v" id="f2-c">—</div><div class="fase-kpi-s" id="f2-cp">—</div></div>
+        <div><div class="fase-kpi-l">Valor QNA (según % por línea)</div><div class="fase-kpi-v" id="f2-vq" style="color:var(--green)">—</div><div class="fase-kpi-s" id="f2-vqp">—</div></div>
+        <div><div class="fase-kpi-l">Cirugías QNA</div><div class="fase-kpi-v" id="f2-cq" style="color:var(--green)">—</div></div>
+      </div>
+      <div class="note-box" style="margin-top:.8rem">Grupo más grande y diverso del portafolio — Medicina deportiva y Suministros son los dos bloques de mayor valor dentro de esta fase (ver secciones dedicadas). Ajusta el % QNA de cada línea en la tabla de abajo.</div>
+    </div>
+  </div>
+
+  <table class="lin-table">
+    <thead><tr><th>Línea</th><th>Fase</th><th>Valor / año</th><th>Cirugías / año</th><th>% QNA</th><th>Valor QNA</th><th>Cirugías QNA</th></tr></thead>
+    <tbody id="lin-tbody"></tbody>
+  </table>
+</section>
+
+<!-- GRAFICOS -->
+<section id="graficos" class="sec sec-w">
+  <div class="eye">Composición del mercado</div>
+  <h2 class="sec-title">Distribución por línea — valor y cirugías</h2>
+  <p class="sec-sub">Mismas 10 líneas, agrupadas en 7 categorías para lectura clara: las 4 de Fase 1 quedan explícitas, y de Fase 2 se destacan Medicina deportiva y Suministros — las dos con análisis dedicado más abajo — agrupando el resto (trauma, columna, cadera y otros, otros osteosíntesis) en "Otras líneas Fase 2".</p>
+  <div class="chart-grid">
+    <div class="chart-box">
+      <div class="chart-title">Valor de mercado (COP/año)</div>
+      <div class="donut-wrap">
+        <svg id="donut-valor" width="220" height="220" viewBox="0 0 220 220"></svg>
+        <div class="legend" id="legend-valor"></div>
+      </div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">Número de cirugías / unidades (año)</div>
+      <div class="donut-wrap">
+        <svg id="donut-cant" width="220" height="220" viewBox="0 0 220 220"></svg>
+        <div class="legend" id="legend-cant"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAPA -->
+<section id="mapa" class="sec">
+  <div class="eye">Distribución geográfica</div>
+  <h2 class="sec-title">Colombia — mercado Nueva EPS por departamento</h2>
+  <p class="sec-sub">Cundinamarca incluye Bogotá D.C. (la fuente de población agrupa la capital dentro del departamento). Los departamentos marcados <span class="dt-est">est.</span> usan el per cápita nacional de la EPS modelo como extrapolación, al no tener la EPS modelo afiliados o transacciones registradas ahí. Selecciona una línea específica para ver cómo se comportarían sus cirugías por departamento.</p>
+  <div class="map-controls">
+    <button class="map-btn active" data-metric="valor">Valor ($)</button>
+    <button class="map-btn" data-metric="cant">Cirugías</button>
+    <span style="width:1px;background:var(--border);margin:0 .3rem"></span>
+    <select id="map-scope" class="map-select">
+      <option value="total" selected>Total (todas las líneas)</option>
+      <option value="f1">Fase 1 (agregado)</option>
+      <option value="f2">Fase 2 (agregado)</option>
+      <option disabled>──────────</option>
+    </select>
+  </div>
+  <div id="map-scope-label" style="font-size:.72rem;font-weight:700;color:var(--blue-deep);margin-bottom:.6rem"></div>
+  <div class="map-grid">
+    <div class="map-svg-box">
+      <svg id="colombia-map" viewBox="0 0 553 760" style="width:100%;height:auto;max-height:640px;display:block;margin:0 auto"></svg>
+      <div class="map-legend"><span>Menor</span><div class="map-grad"></div><span>Mayor</span></div>
+      <div class="map-tooltip" id="map-tooltip"></div>
+    </div>
+    <div class="dept-table-box">
+      <div class="dt-row hd"><div>Departamento</div><div>Valor</div><div>Valor QNA</div><div>Cirugías</div></div>
+      <div id="dept-rows"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MEDICINA DEPORTIVA -->
+<section id="deportiva" class="sec sec-w">
+  <div class="eye">Análisis específico · Fase 2</div>
+  <h2 class="sec-title">Medicina deportiva</h2>
+  <p class="sec-sub">Segunda línea en tamaño de todo el estudio: 12.3% del valor, 19.1% de las cirugías — mercado dominado por artroscopia de rodilla y hombro.</p>
+  <div class="dive-grid">
+    <div class="dive-card md">
+      <div class="dive-l">Mercado estimado Nueva EPS</div>
+      <div class="dive-v" id="md-v">—</div>
+      <div class="dive-s" id="md-c">—</div>
+      <div class="dive-stat"><div class="dive-stat-l">% del mercado total Nueva EPS</div><div class="dive-stat-v" id="md-pct">—</div></div>
+    </div>
+    <div>
+      <table class="serv-table">
+        <thead><tr><th>Servicio (top por valor, escalado a Nueva EPS)</th><th>Valor / año</th><th>Cirugías</th></tr></thead>
+        <tbody id="md-tbody"></tbody>
+      </table>
+      <div class="note-box" style="margin-top:.9rem">Dominado por <strong>reconstrucción de ligamento cruzado anterior</strong>, <strong>reparación meniscal</strong> y <strong>reparación de manguito rotador</strong> — todo vía artroscopia.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SUMINISTROS -->
+<section id="suministros" class="sec">
+  <div class="eye">Análisis específico · Fase 2</div>
+  <h2 class="sec-title">Suministros</h2>
+  <p class="sec-sub">El bloque de mayor valor NO incluido en el modelo nacional original: 16.1% del mercado total de Nueva EPS — más grande que cualquier línea individual de Fase 1.</p>
+  <div class="dive-grid">
+    <div class="dive-card su">
+      <div class="dive-l">Mercado estimado Nueva EPS</div>
+      <div class="dive-v" id="su-v">—</div>
+      <div class="dive-s" id="su-c">—</div>
+      <div class="dive-stat"><div class="dive-stat-l">% del mercado total Nueva EPS</div><div class="dive-stat-v" id="su-pct">—</div></div>
+    </div>
+    <div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-bottom:1rem" id="su-subcats"></div>
+      <table class="serv-table">
+        <thead><tr><th>Producto (top por valor, escalado a Nueva EPS)</th><th>Valor / año</th><th>Unidades</th></tr></thead>
+        <tbody id="su-tbody"></tbody>
+      </table>
+      <div class="note-box" style="margin-top:.9rem">Las dos subcategorías más grandes son <strong>ayudas de movilidad</strong> (sillas de ruedas neurológicas y activas) y <strong>prótesis de amputado</strong> (prótesis modulares transtibiales y transfemorales) — ambas requieren catálogo y capacidad de ajuste/adaptación distintos a osteosíntesis. Es una decisión de portafolio, no solo comercial: evaluar si entrar directo o vía alianza/distribución.</div>
+    </div>
+  </div>
+</section>
+
+<!-- COBERTURA -->
+<section id="cobertura" class="sec sec-w">
+  <div class="eye">Simulador · editable</div>
+  <h2 class="sec-title">¿Cuánto se cubriría? — cirugías y valor por fase</h2>
+  <p class="sec-sub">La participación de QNA por línea se define arriba, en la tabla de la sección Fase 1 y Fase 2 (columna "% QNA") — este simulador agrega esos valores y añade el % de ahorro ofrecido a Nueva EPS. Los valores en $ heredan el sobrecosto definido al inicio del documento.</p>
+
+  <div class="cov-box" style="margin-bottom:1.2rem">
+    <div class="sl-row"><span class="sl-lbl">Ahorro ofrecido a Nueva EPS</span><span class="sl-val" id="disp-sav" style="color:var(--green)">12%</span></div>
+    <input type="range" id="sl-sav" min="0" max="50" value="12" step="1" style="accent-color:var(--green)">
+    <div class="sl-desc">Descuento QNA vs. precio de mercado actual, aplicado por igual a ambas fases.</div>
+  </div>
+
+  <div class="cov-result" style="margin-bottom:1.2rem">
+    <div class="cov-r"><div class="cov-r-l">Fase 1 — cirugías cubiertas</div><div class="cov-r-v" id="cov-f1-c">—</div></div>
+    <div class="cov-r"><div class="cov-r-l">Fase 1 — valor QNA / año</div><div class="cov-r-v" id="cov-f1-v">—</div></div>
+    <div class="cov-r"><div class="cov-r-l">Fase 2 — cirugías cubiertas</div><div class="cov-r-v" id="cov-f2-c">—</div></div>
+    <div class="cov-r"><div class="cov-r-l">Fase 2 — valor QNA / año</div><div class="cov-r-v" id="cov-f2-v">—</div></div>
+  </div>
+
+  <div class="cov-total">
+    <div><div class="cov-total-l">Cirugías totales cubiertas</div><div class="cov-total-v" id="cov-tot-c">—</div></div>
+    <div><div class="cov-total-l">Ventas QNA / año</div><div class="cov-total-v" id="cov-tot-v">—</div></div>
+    <div><div class="cov-total-l">Ahorro Nueva EPS / año</div><div class="cov-total-v" id="cov-tot-s" style="color:#86efac">—</div></div>
+    <div><div class="cov-total-l">% del mercado total cubierto</div><div class="cov-total-v" id="cov-tot-p">—</div></div>
+  </div>
+</section>
+
+<div class="footer">
+  <span>QNA Medical S.A.S. · Caso comercial Nueva EPS · Uso interno</span>
+  <span>Fuentes: Radiografía Nacional de Osteosíntesis EPS modelo 2025 (12,263 transacciones, por Sucursal del afiliado) + Población oficial por EPS y departamento (ADRES/SISPRO)</span>
+</div>
+
+</main><script>
+window.__PAYLOAD__ = {"kpis":{"totalValor":260433322091.80002,"totalCant":73497,"poblacion":11389032,"fase1Valor":61345713827.200005,"fase1Cant":12206,"fase2Valor":199087608264.6,"fase2Cant":61290,"suministrosValor":41893719331.200005,"suministrosCant":5425,"medDeporValor":32071656056.000004,"medDeporCant":14002},"lineas":[{"linea":"Reemplazo de rodilla","fase":"Fase 1","valor":26712612171.300003,"cant":3899},{"linea":"Reemplazo de hombro","fase":"Fase 1","valor":4449030743.3,"cant":292},{"linea":"Biológicos","fase":"Fase 1","valor":16268950813.500002,"cant":6687},{"linea":"Fijación externa","fase":"Fase 1","valor":13915120099.1,"cant":1329},{"linea":"Trauma (especial + básico)","fase":"Fase 2","valor":46101687474.700005,"cant":21926},{"linea":"Columna","fase":"Fase 2","valor":28427952107.500004,"cant":4818},{"linea":"Medicina deportiva","fase":"Fase 2","valor":32071656056.000004,"cant":14002},{"linea":"Cadera y otros reemplazos","fase":"Fase 2","valor":29305186860.4,"cant":3815},{"linea":"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)","fase":"Fase 2","valor":21287406434.800003,"cant":11305},{"linea":"Suministros","fase":"Fase 2","valor":41893719331.200005,"cant":5425}],"departamentos":[{"id":"SANTANDER","nombre":"Santander","poblacion":909645,"valor":30701781469.7,"cant":8630,"valorF1":7789894831.400001,"cantF1":1854,"valorF2":22911886637.2,"cantF2":6776,"pctReal":100.0},{"id":"CUNDINAMARCA","nombre":"Cundinamarca (incl. Bogotá D.C.)","poblacion":1164147,"valor":25306765288.2,"cant":8969,"valorF1":5034797680.0,"cantF1":963,"valorF2":20271967608.2,"cantF2":8006,"pctReal":100.0},{"id":"VALLE DEL CAUCA","nombre":"Valle del Cauca","poblacion":930945,"valor":18542036464.600002,"cant":4432,"valorF1":5031436158.1,"cantF1":815,"valorF2":13510600306.500002,"cantF2":3617,"pctReal":100.0},{"id":"NORTE DE SANTANDER","nombre":"Norte de Santander","poblacion":806082,"valor":17973028252.300003,"cant":5240,"valorF1":4130027339.9,"cantF1":825,"valorF2":13843000911.300001,"cantF2":4415,"pctReal":0.0},{"id":"CALDAS","nombre":"Caldas","poblacion":376768,"valor":16465972205.1,"cant":4527,"valorF1":4306785354.3,"cantF1":645,"valorF2":12159186850.800001,"cantF2":3882,"pctReal":100.0},{"id":"CORDOBA","nombre":"Córdoba","poblacion":536703,"valor":15502555192.300001,"cant":3867,"valorF1":4078237861.5000005,"cantF1":880,"valorF2":11424317330.800001,"cantF2":2987,"pctReal":100.0},{"id":"TOLIMA","nombre":"Tolima","poblacion":551128,"valor":14268687692.6,"cant":4002,"valorF1":2881601351.2000003,"cantF1":568,"valorF2":11387086342.5,"cantF2":3433,"pctReal":100.0},{"id":"BOYACA","nombre":"Boyacá","poblacion":624565,"valor":13925784709.1,"cant":4060,"valorF1":3200010080.3,"cantF1":639,"valorF2":10725774628.800001,"cantF2":3421,"pctReal":0.0},{"id":"HUILA","nombre":"Huila","poblacion":572830,"valor":12772261101.6,"cant":3724,"valorF1":2934941557.9,"cantF1":586,"valorF2":9837319543.7,"cantF2":3137,"pctReal":0.0},{"id":"ANTIOQUIA","nombre":"Antioquia","poblacion":952777,"valor":11209890692.0,"cant":2369,"valorF1":2275660249.5,"cantF1":380,"valorF2":8934230442.5,"cantF2":1989,"pctReal":100.0},{"id":"RISARALDA","nombre":"Risaralda","poblacion":185241,"valor":7696578739.3,"cant":2175,"valorF1":1893001532.4,"cantF1":447,"valorF2":5803577206.900001,"cantF2":1728,"pctReal":100.0},{"id":"CAUCA","nombre":"Cauca","poblacion":293570,"valor":6545663969.900001,"cant":1908,"valorF1":1504130009.8000002,"cantF1":300,"valorF2":5041533960.1,"cantF2":1608,"pctReal":0.0},{"id":"BOLIVAR","nombre":"Bolívar","poblacion":303611,"valor":6484583656.1,"cant":1847,"valorF1":1465518282.8000002,"cantF1":300,"valorF2":5019065373.3,"cantF2":1547,"pctReal":100.0},{"id":"CESAR","nombre":"Cesar","poblacion":396989,"valor":6314853596.700001,"cant":1719,"valorF1":1444156055.1000001,"cantF1":222,"valorF2":4870697541.6,"cantF2":1497,"pctReal":100.0},{"id":"ATLANTICO","nombre":"Atlántico","poblacion":408996,"valor":5879231144.6,"cant":1526,"valorF1":1420633751.9,"cantF1":319,"valorF2":4458597392.700001,"cantF2":1206,"pctReal":100.0},{"id":"MAGDALENA","nombre":"Magdalena","poblacion":320071,"valor":5426692280.900001,"cant":1585,"valorF1":1578446067.0000002,"cantF1":392,"valorF2":3848246213.9,"cantF2":1193,"pctReal":100.0},{"id":"NARINO","nombre":"Nariño","poblacion":233903,"valor":5215282350.3,"cant":1520,"valorF1":1198421233.9,"cantF1":239,"valorF2":4016861116.4,"cantF2":1281,"pctReal":0.0},{"id":"ARAUCA","nombre":"Arauca","poblacion":227975,"valor":5083107073.0,"cant":1482,"valorF1":1168048638.9,"cantF1":233,"valorF2":3915058434.1000004,"cantF2":1249,"pctReal":0.0},{"id":"CHOCO","nombre":"Chocó","poblacion":219655,"valor":4897597912.900001,"cant":1428,"valorF1":1125420435.7,"cantF1":225,"valorF2":3772177477.2000003,"cantF2":1203,"pctReal":0.0},{"id":"QUINDIO","nombre":"Quindío","poblacion":217291,"valor":4844888338.400001,"cant":1412,"valorF1":1113308287.3000002,"cantF1":222,"valorF2":3731580051.1000004,"cantF2":1190,"pctReal":0.0},{"id":"META","nombre":"Meta","poblacion":227865,"valor":4576054785.5,"cant":1249,"valorF1":1087314874.8000002,"cantF1":187,"valorF2":3488739909.6000004,"cantF2":1062,"pctReal":100.0},{"id":"SUCRE","nombre":"Sucre","poblacion":175857,"valor":4023531009.3,"cant":937,"valorF1":828846766.0000001,"cantF1":195,"valorF2":3194684243.3,"cantF2":742,"pctReal":100.0},{"id":"LA GUAJIRA","nombre":"La Guajira","poblacion":165204,"valor":3683516267.2000003,"cant":1074,"valorF1":846436264.3000001,"cantF1":169,"valorF2":2837080002.9,"cantF2":905,"pctReal":0.0},{"id":"CASANARE","nombre":"Casanare","poblacion":157267,"valor":3506546771.2000003,"cant":1022,"valorF1":805770392.9000001,"cantF1":161,"valorF2":2700776378.3,"cantF2":861,"pctReal":0.0},{"id":"GUAVIARE","nombre":"Guaviare","poblacion":86308,"valor":1924389978.5000002,"cant":561,"valorF1":442206127.00000006,"cantF1":88,"valorF2":1482183850.4,"cantF2":473,"pctReal":0.0},{"id":"PUTUMAYO","nombre":"Putumayo","poblacion":77994,"valor":1739014598.2,"cant":507,"valorF1":399608665.50000006,"cantF1":80,"valorF2":1339405932.7,"cantF2":427,"pctReal":0.0},{"id":"CAQUETA","nombre":"Caquetá","poblacion":68406,"valor":1525233128.1000001,"cant":445,"valorF1":350483760.0,"cantF1":70,"valorF2":1174749368.1000001,"cantF2":375,"pctReal":0.0},{"id":"GUAINIA","nombre":"Guainía","poblacion":54365,"valor":1212164123.5,"cant":353,"valorF1":278543543.3,"cantF1":56,"valorF2":933620580.2,"cantF2":298,"pctReal":0.0},{"id":"VICHADA","nombre":"Vichada","poblacion":45206,"valor":1007947969.6,"cant":294,"valorF1":231616654.50000003,"cantF1":46,"valorF2":776331315.1,"cantF2":248,"pctReal":0.0},{"id":"AMAZONAS","nombre":"Amazonas","poblacion":35291,"valor":786875454.2,"cant":229,"valorF1":180816337.9,"cantF1":36,"valorF2":606059117.4000001,"cantF2":193,"pctReal":0.0},{"id":"SAN ANDRES","nombre":"San Andrés","poblacion":33257,"valor":741523816.0000001,"cant":216,"valorF1":170394970.9,"cantF1":34,"valorF2":571128845.1,"cantF2":182,"pctReal":0.0},{"id":"VAUPES","nombre":"Vaupés","poblacion":29120,"valor":649282062.0,"cant":189,"valorF1":149198712.3,"cantF1":30,"valorF2":500083349.70000005,"cantF2":159,"pctReal":0.0}],"medicinaDeportiva":[{"servicio":"REPARACION DE LIGAMENTO CRUZADO ANTERIOR BIOABSORBIBLE CON SEMITENDINOSO ","valor":5251555169.3,"cant":1829},{"servicio":"REPARACION MENISCAL TODO ADENTRO ","valor":4152705946.4000006,"cant":1621},{"servicio":"REPARACION DE MANGUITO ROTADOR DOBLE FILA NO ABSORBIBLE PEEK ","valor":3670706838.7000003,"cant":951},{"servicio":"REPARACION DE MANGUITO ROTADOR DOBLE FILA NO ABSORBIBLE TI ","valor":1854662064.2,"cant":544},{"servicio":"REPARACION DE LIGAMENTO CRUZADO POSTERIOR BIOABSORBIBLE ","valor":1608756448.2,"cant":738},{"servicio":"REPARACION DE INESTABILIDAD DE HOMBRO NO ABSORBIBLE SIN NUDOS ","valor":1508416967.2,"cant":655},{"servicio":"REPARACION DE MANGUITO ROTADOR DOBLE FILA  ABSORBIBLE HA ","valor":1507635541.5000002,"cant":340},{"servicio":"REPARACION DE LIGAMENTO CRUZADO ANTERIOR BIOABSORBIBLE ","valor":1385110106.6000001,"cant":653}],"suministros":[{"servicio":"FERULA ","valor":2601241615.5,"cant":1139},{"servicio":"SILLA DE RUEDAS NEUROLÓGICA ADULTO TIPO 7 ","valor":1782821882.6000001,"cant":83},{"servicio":"SILLA DE RUEDAS NEUROLÓGICA PEDIÁTRICA TIPO 6 ","valor":1699256455.6000001,"cant":90},{"servicio":"REPARACIÓN Y/O MANTENIMIENTO DE PRÓTESIS PARA AMPUTADOS ","valor":971210130.0000001,"cant":221},{"servicio":"PRÓTESIS MI MODULAR. TRANSTIBIAL. SUSPENISIÓN LINER CON PIN Y LANZADERA. PIÉ CARBONO ALTO RETORNO DE ENERGÍA ","valor":955946781.9000001,"cant":74},{"servicio":"SILLA DE RUEDAS ACTIVA SOBRE MEDIDAS TIPO 7 ","valor":845679068.3000001,"cant":59},{"servicio":"PRÓTESIS MI MODULAR. TRANSFEMORAL. RODILLA 7 EJES HIDRÁULICA. PIÉ CARBONO ALTO RETORNO DE ENERGÍA ","valor":840741078.1,"cant":32},{"servicio":"PRÓTESIS MI MODULAR TRANSFEMORAL RODILLA 7 EJES HIDRÁULICA PIÉ CARBONO MEDIO / ALTO RETORNO DE ENERGÍA ","valor":704089372.8000001,"cant":23},{"servicio":"SILLA DE RUEDAS NEUROLÓGICA ADULTO TIPO 6 ","valor":686552949.5,"cant":50},{"servicio":"SILLA DE RUEDAS NEUROLÓGICA ADULTO TIPO 8 ","valor":674854249.3000001,"cant":34}],"suministrosSubcats":[{"sub":"AYUDAS MOVILIDAD","valor":19849592692.600002,"cant":1414},{"sub":"PROTESIS AMPUTADO","valor":19346213146.7,"cant":2956},{"sub":"ELEMENTOS DE SOPORTE ORTOPEDICO","valor":2655930668.6000004,"cant":1148},{"sub":"ORTOPEDIA","valor":41982822.2,"cant":2}],"map":{"paths":{"CAQUETA":"M243.3,494.0 L243.4,495.6 L251.7,505.4 L254.5,510.7 L255.4,515.2 L269.8,526.7 L279.8,519.9 L279.2,515.2 L282.5,513.9 L289.2,514.0 L295.7,518.8 L297.6,518.1 L300.7,521.8 L306.6,532.7 L315.2,535.4 L319.7,538.8 L319.3,541.7 L322.1,542.7 L322.4,546.5 L325.3,546.7 L326.5,552.0 L329.3,552.5 L332.6,556.7 L335.8,557.6 L337.8,560.1 L343.9,561.1 L347.3,559.6 L350.8,564.1 L352.8,564.8 L352.0,565.9 L342.7,568.0 L339.3,566.5 L332.3,570.6 L330.8,575.0 L332.0,578.1 L328.4,579.9 L317.9,579.5 L316.0,582.3 L312.3,583.4 L310.5,588.6 L308.4,590.0 L307.8,595.1 L304.4,597.3 L299.1,593.4 L294.3,598.4 L291.9,599.1 L284.9,593.1 L278.9,595.7 L271.3,591.9 L268.2,595.1 L263.8,596.0 L258.1,590.6 L251.1,591.6 L247.4,591.0 L246.9,588.3 L227.9,583.2 L222.9,578.3 L220.7,579.4 L214.6,576.5 L211.8,572.4 L207.8,570.9 L203.2,573.0 L195.8,565.8 L197.7,565.0 L197.0,560.2 L194.3,558.0 L183.9,556.3 L180.8,545.4 L173.4,545.6 L171.6,541.7 L172.9,540.0 L170.6,535.5 L166.9,532.5 L163.1,533.8 L157.8,531.5 L153.3,527.5 L147.8,529.3 L141.6,524.8 L137.9,519.1 L133.0,519.2 L129.9,516.9 L124.0,515.6 L123.0,511.1 L127.6,505.8 L129.1,495.0 L131.2,496.1 L135.2,495.3 L141.2,489.2 L143.8,488.9 L148.9,486.0 L158.0,470.9 L162.1,469.7 L164.8,461.9 L168.2,459.8 L176.3,449.1 L175.6,443.3 L179.1,442.3 L186.9,432.3 L187.8,434.6 L191.3,433.6 L193.2,436.5 L197.3,435.8 L198.9,443.9 L201.0,446.1 L196.8,451.0 L197.2,455.8 L194.1,461.5 L194.0,463.9 L198.2,465.2 L200.8,470.1 L198.5,471.9 L202.3,478.0 L202.2,483.2 L206.4,485.1 L213.2,485.9 L218.4,489.2 L228.1,492.7 L234.3,494.1 L239.7,492.8 L243.3,494.0 Z","CAUCA":"M134.3,420.5 L132.7,421.6 L133.5,428.4 L135.9,430.4 L135.5,433.3 L141.5,437.3 L144.9,438.2 L145.7,441.2 L148.3,443.5 L144.1,450.8 L144.9,454.2 L143.0,456.8 L137.7,453.3 L135.3,457.9 L131.1,458.9 L130.2,462.9 L131.3,466.0 L127.3,467.2 L123.0,463.3 L119.3,464.0 L117.5,470.4 L111.6,469.9 L110.0,471.3 L110.1,476.3 L108.4,477.5 L110.1,482.4 L117.1,485.8 L120.0,488.5 L119.5,491.5 L125.7,490.7 L129.1,495.0 L127.6,505.8 L123.0,511.1 L124.0,515.6 L129.9,516.9 L133.0,519.2 L129.3,520.5 L127.1,522.9 L118.6,522.8 L117.6,523.7 L112.1,520.2 L111.2,518.6 L112.2,512.6 L110.2,508.0 L109.5,503.0 L105.1,501.7 L94.9,506.1 L94.6,499.8 L98.9,493.9 L94.2,488.6 L80.4,491.9 L76.3,490.6 L78.5,482.7 L82.0,478.5 L76.2,474.0 L77.3,471.3 L76.6,466.1 L70.4,463.2 L69.1,467.4 L66.1,467.0 L57.9,470.2 L53.3,468.2 L52.7,464.4 L49.6,457.5 L49.1,447.0 L50.0,445.2 L55.4,443.0 L57.8,440.4 L60.8,433.6 L59.9,430.6 L65.7,423.2 L71.7,419.0 L75.5,424.2 L76.9,422.7 L80.7,425.7 L86.7,422.2 L94.1,425.4 L95.5,421.5 L99.9,421.2 L106.0,426.1 L112.0,425.8 L114.4,422.6 L116.1,415.8 L121.2,417.9 L126.4,418.0 L128.1,420.3 L134.3,420.5 Z","PUTUMAYO":"M129.3,520.5 L137.9,519.1 L141.6,524.8 L147.8,529.3 L153.3,527.5 L157.8,531.5 L163.1,533.8 L166.9,532.5 L170.6,535.5 L172.9,540.0 L171.6,541.7 L173.4,545.6 L180.8,545.4 L183.9,556.3 L194.3,558.0 L197.0,560.2 L197.7,565.0 L195.8,565.8 L203.2,573.0 L207.8,570.9 L211.8,572.4 L214.6,576.5 L220.7,579.4 L222.9,578.3 L227.9,583.2 L235.1,585.7 L210.1,592.7 L203.4,588.6 L201.6,585.6 L194.8,583.5 L192.4,577.0 L188.9,578.6 L185.6,577.9 L179.2,571.8 L173.1,569.6 L169.8,573.3 L156.4,568.9 L153.5,565.4 L148.7,566.1 L138.9,558.3 L136.4,553.9 L130.8,550.6 L127.7,550.5 L122.6,547.7 L121.5,549.9 L118.1,550.2 L118.1,556.5 L110.2,557.5 L108.7,555.8 L103.5,554.4 L98.2,556.6 L87.7,554.4 L86.2,550.5 L87.2,548.1 L85.4,543.6 L85.5,540.0 L82.8,538.7 L86.0,526.4 L90.1,522.1 L87.5,519.1 L87.3,513.5 L92.2,511.7 L94.9,506.1 L105.1,501.7 L109.5,503.0 L110.2,508.0 L112.2,512.6 L111.2,518.6 L112.1,520.2 L117.6,523.7 L118.6,522.8 L127.1,522.9 L129.3,520.5 Z","VALLE DEL CAUCA":"M149.8,352.5 L150.2,355.0 L144.8,354.8 L142.9,357.3 L141.9,365.4 L145.8,367.0 L146.5,371.6 L144.9,374.6 L144.1,380.4 L148.1,381.5 L145.6,388.2 L138.9,398.1 L137.1,402.9 L137.5,405.1 L134.0,414.5 L135.1,416.9 L134.3,420.5 L128.1,420.3 L126.4,418.0 L121.2,417.9 L116.1,415.8 L114.4,422.6 L112.0,425.8 L106.0,426.1 L99.9,421.2 L95.5,421.5 L94.1,425.4 L86.7,422.2 L80.7,425.7 L76.9,422.7 L75.5,424.2 L71.7,419.0 L68.7,420.8 L66.3,420.1 L76.0,410.2 L74.6,408.6 L77.6,404.6 L80.9,404.1 L82.9,400.8 L82.3,396.6 L83.1,392.7 L78.4,392.2 L76.9,387.3 L81.7,384.6 L80.3,381.2 L77.0,383.7 L75.0,388.4 L70.9,383.3 L75.3,376.0 L77.4,377.5 L84.1,376.7 L89.1,380.7 L91.6,379.5 L95.2,380.7 L97.4,383.5 L105.8,386.6 L110.0,385.3 L114.1,382.1 L116.6,377.0 L111.2,368.2 L119.3,363.1 L123.8,352.5 L122.6,350.8 L127.2,347.2 L130.2,346.8 L132.8,341.9 L133.3,337.3 L139.8,348.1 L146.3,352.3 L149.8,352.5 Z","GUAINIA":"M416.9,489.3 L407.3,486.4 L401.6,481.5 L404.6,476.3 L405.2,470.9 L410.0,466.0 L406.6,463.0 L401.2,465.7 L398.4,464.2 L395.7,466.8 L390.4,464.1 L387.2,465.6 L384.3,462.9 L381.2,462.0 L377.7,454.7 L375.0,451.7 L371.2,450.4 L368.1,450.7 L367.0,448.6 L393.9,437.0 L393.6,435.0 L397.1,433.6 L398.2,428.9 L396.9,424.8 L398.6,422.6 L404.0,421.4 L402.7,417.8 L404.7,413.0 L408.3,411.6 L409.9,413.6 L415.6,410.9 L415.6,406.2 L420.0,404.9 L423.9,405.8 L429.0,403.1 L429.8,399.7 L436.0,400.2 L440.8,398.9 L449.5,399.9 L452.8,401.5 L454.8,399.5 L465.3,397.4 L468.6,395.6 L474.0,395.2 L474.7,393.7 L480.2,392.4 L481.7,388.4 L485.0,388.5 L486.5,386.0 L498.9,384.5 L506.3,388.8 L514.1,383.0 L514.8,387.9 L518.5,396.2 L523.5,395.6 L526.4,401.5 L526.2,403.9 L528.0,408.8 L530.9,410.1 L532.1,412.7 L531.1,415.4 L507.1,436.8 L508.9,438.6 L516.4,439.9 L518.1,439.1 L520.7,443.4 L520.5,445.8 L524.2,445.8 L524.9,447.8 L530.7,452.3 L532.8,456.1 L537.8,460.3 L536.3,464.8 L539.0,470.2 L541.1,470.2 L541.9,473.9 L540.7,477.2 L543.1,479.3 L544.8,486.0 L548.0,491.5 L548.0,494.6 L549.9,497.6 L550.3,502.4 L552.9,505.0 L551.8,508.7 L552.8,511.5 L542.3,514.3 L541.7,510.0 L539.2,507.4 L542.9,504.9 L541.2,494.8 L539.8,494.3 L540.2,485.6 L537.2,483.1 L536.0,480.3 L532.6,480.8 L530.6,476.9 L530.1,471.2 L531.3,469.6 L529.5,466.4 L519.6,470.7 L519.0,474.3 L515.5,475.9 L511.1,475.7 L506.1,481.1 L505.0,485.2 L496.1,480.4 L494.2,477.5 L491.5,476.8 L487.9,483.7 L490.3,484.5 L493.4,488.7 L437.4,488.8 L431.0,486.4 L426.0,488.6 L416.9,489.3 Z","VICHADA":"M514.1,383.0 L506.3,388.8 L498.9,384.5 L486.5,386.0 L485.0,388.5 L481.7,388.4 L480.2,392.4 L474.7,393.7 L474.0,395.2 L468.6,395.6 L465.3,397.4 L454.8,399.5 L452.8,401.5 L449.5,399.9 L440.8,398.9 L436.0,400.2 L429.8,399.7 L429.0,403.1 L423.9,405.8 L420.0,404.9 L415.6,406.2 L415.6,410.9 L409.9,413.6 L408.3,411.6 L404.7,413.0 L402.7,417.8 L404.0,421.4 L398.6,422.6 L396.9,424.8 L398.2,428.9 L397.1,433.6 L393.6,435.0 L393.9,437.0 L387.0,440.3 L383.3,437.9 L377.0,442.1 L372.4,439.2 L367.2,440.3 L366.2,437.8 L361.8,437.4 L360.8,436.0 L360.8,344.0 L364.2,340.3 L367.0,333.7 L370.5,332.9 L378.3,326.5 L379.0,322.8 L393.5,312.6 L397.8,313.7 L402.9,312.0 L407.2,307.4 L417.3,291.9 L431.0,291.7 L439.6,287.2 L441.2,289.7 L444.5,290.1 L449.7,285.0 L453.4,283.7 L461.0,286.2 L463.0,285.6 L471.6,287.9 L473.7,286.3 L483.6,285.3 L487.4,286.2 L489.1,284.8 L496.6,283.2 L499.6,284.8 L504.3,282.8 L508.3,279.3 L518.4,280.7 L522.0,282.0 L525.5,285.1 L523.9,288.0 L527.6,293.3 L519.5,301.2 L517.6,306.0 L517.4,310.0 L519.1,314.6 L517.9,317.7 L507.7,325.5 L508.9,328.1 L507.4,333.1 L509.7,336.9 L508.2,341.8 L509.1,352.8 L507.3,361.1 L510.3,363.7 L511.6,368.5 L509.7,370.6 L510.1,374.5 L514.1,383.0 Z","CASANARE":"M417.3,291.9 L407.2,307.4 L402.9,312.0 L397.8,313.7 L393.5,312.6 L379.0,322.8 L378.3,326.5 L370.5,332.9 L367.0,333.7 L364.2,340.3 L360.8,344.0 L354.7,347.7 L338.0,354.3 L330.9,358.8 L327.3,358.8 L318.9,367.6 L311.6,364.9 L305.0,366.5 L300.4,370.5 L293.6,369.7 L292.4,371.3 L283.8,369.9 L283.7,368.2 L278.0,363.3 L274.8,357.7 L272.5,356.1 L269.8,348.0 L272.7,339.3 L274.7,340.3 L277.7,336.3 L274.6,332.8 L278.0,327.6 L278.8,323.4 L281.9,322.0 L287.5,326.5 L296.0,319.1 L300.8,313.4 L305.1,316.3 L305.7,311.8 L308.5,309.0 L304.7,303.2 L297.9,300.6 L299.9,298.2 L304.0,296.7 L302.2,292.1 L301.8,287.0 L300.1,285.2 L302.0,279.2 L303.4,278.0 L302.1,279.8 L303.2,283.5 L305.5,284.5 L306.2,287.6 L312.5,290.7 L320.6,286.2 L324.3,286.5 L329.0,285.0 L340.1,284.0 L342.1,284.6 L345.3,282.7 L348.6,283.2 L354.4,280.2 L365.1,283.3 L374.0,282.3 L376.9,283.9 L384.5,282.6 L385.7,283.3 L392.5,280.0 L395.6,281.0 L400.8,280.3 L404.3,282.0 L408.5,286.4 L410.6,286.6 L417.3,291.9 Z","AMAZONAS":"M435.6,616.3 L437.3,619.4 L435.8,623.8 L437.2,629.8 L435.9,630.8 L412.9,760.0 L405.8,752.9 L401.8,751.6 L401.5,746.7 L398.5,745.2 L397.1,742.1 L393.7,740.9 L387.7,744.3 L384.2,742.0 L380.1,742.2 L377.4,740.7 L407.1,693.4 L406.4,689.0 L399.9,688.7 L398.0,684.1 L392.8,681.5 L389.9,682.8 L387.0,680.6 L381.2,680.6 L379.7,675.1 L371.6,672.0 L370.3,669.1 L367.2,670.5 L365.2,668.5 L362.7,671.3 L358.3,671.9 L358.5,674.2 L355.5,676.2 L353.9,674.6 L349.9,676.1 L346.2,675.1 L343.8,671.7 L336.7,669.6 L335.7,668.3 L331.0,669.0 L331.6,666.3 L326.4,667.7 L322.7,675.5 L318.1,675.6 L316.6,674.2 L313.3,677.2 L302.2,681.2 L300.6,678.6 L294.9,678.0 L290.1,675.1 L287.3,679.4 L284.1,677.0 L277.6,679.0 L274.1,674.4 L270.9,675.5 L266.2,670.6 L269.0,660.8 L267.8,659.5 L268.4,653.5 L266.2,652.1 L263.8,647.7 L258.1,649.8 L248.7,645.0 L252.2,640.0 L244.6,625.5 L242.2,624.1 L238.1,625.1 L233.8,623.4 L232.2,619.0 L229.2,618.9 L226.6,616.1 L215.3,612.2 L215.7,605.2 L210.6,596.7 L210.1,592.7 L235.1,585.7 L246.9,588.3 L247.4,591.0 L251.1,591.6 L258.1,590.6 L263.8,596.0 L268.2,595.1 L271.3,591.9 L278.9,595.7 L284.9,593.1 L291.9,599.1 L294.3,598.4 L299.1,593.4 L304.4,597.3 L307.8,595.1 L308.4,590.0 L310.5,588.6 L312.3,583.4 L316.0,582.3 L317.9,579.5 L328.4,579.9 L332.0,578.1 L330.8,575.0 L332.3,570.6 L339.3,566.5 L342.7,568.0 L352.0,565.9 L355.9,563.1 L358.1,567.2 L364.4,567.6 L369.0,572.2 L366.8,574.8 L369.6,577.1 L369.9,580.3 L372.2,584.1 L376.2,580.6 L379.5,583.5 L380.8,582.1 L384.2,584.4 L386.3,583.9 L390.0,589.3 L397.6,586.6 L398.7,589.0 L395.3,592.6 L397.8,594.0 L398.4,601.5 L396.6,604.3 L399.6,608.4 L396.1,612.1 L401.7,617.7 L404.1,618.1 L407.8,612.2 L411.6,611.7 L412.7,617.5 L417.1,614.4 L423.3,615.3 L424.4,622.4 L428.4,619.8 L429.6,621.9 L433.4,622.9 L435.6,616.3 Z","VAUPES":"M404.8,472.6 L404.6,476.3 L401.6,481.5 L407.3,486.4 L416.9,489.3 L416.8,518.3 L421.4,516.7 L424.7,518.7 L440.7,517.9 L446.3,522.1 L448.9,536.0 L446.3,539.4 L439.0,539.4 L435.6,535.0 L433.4,533.9 L426.5,538.5 L424.1,537.2 L422.4,539.4 L412.7,542.3 L407.7,541.8 L407.7,572.5 L406.8,575.0 L414.3,582.9 L427.5,590.3 L429.3,596.4 L427.5,602.5 L431.4,607.2 L431.3,609.4 L435.7,613.8 L433.4,622.9 L429.6,621.9 L428.4,619.8 L424.4,622.4 L423.3,615.3 L417.1,614.4 L412.7,617.5 L411.6,611.7 L407.8,612.2 L404.1,618.1 L401.7,617.7 L396.1,612.1 L399.6,608.4 L396.6,604.3 L398.4,601.5 L397.8,594.0 L395.3,592.6 L398.7,589.0 L397.6,586.6 L390.0,589.3 L386.3,583.9 L384.2,584.4 L380.8,582.1 L379.5,583.5 L376.2,580.6 L372.2,584.1 L369.9,580.3 L369.6,577.1 L366.8,574.8 L369.0,572.2 L364.4,567.6 L358.1,567.2 L355.9,563.1 L352.8,564.8 L350.8,564.1 L347.3,559.6 L343.9,561.1 L337.8,560.1 L335.8,557.6 L332.6,556.7 L329.3,552.5 L326.5,552.0 L325.3,546.7 L322.4,546.5 L322.1,542.7 L319.3,541.7 L319.7,538.8 L317.3,537.2 L327.8,527.0 L330.6,522.6 L335.2,522.1 L338.2,518.2 L339.4,509.6 L344.4,497.0 L346.6,494.6 L346.0,488.9 L350.0,489.3 L352.5,491.4 L356.8,487.4 L364.8,484.3 L369.1,479.9 L377.8,480.5 L387.7,478.6 L389.7,476.5 L399.4,474.7 L401.3,475.2 L404.8,472.6 Z","GUAVIARE":"M360.8,436.0 L361.8,437.4 L366.2,437.8 L367.2,440.3 L372.4,439.2 L377.0,442.1 L383.3,437.9 L387.0,440.3 L367.0,448.6 L368.1,450.7 L371.2,450.4 L375.0,451.7 L377.7,454.7 L381.2,462.0 L384.3,462.9 L387.2,465.6 L390.4,464.1 L395.7,466.8 L398.4,464.2 L401.2,465.7 L406.6,463.0 L410.0,466.0 L405.2,470.9 L404.8,472.6 L401.3,475.2 L399.4,474.7 L389.7,476.5 L387.7,478.6 L377.8,480.5 L369.1,479.9 L364.8,484.3 L356.8,487.4 L352.5,491.4 L350.0,489.3 L346.0,488.9 L346.6,494.6 L344.4,497.0 L339.4,509.6 L338.2,518.2 L335.2,522.1 L330.6,522.6 L327.8,527.0 L317.3,537.2 L315.2,535.4 L306.6,532.7 L300.7,521.8 L297.6,518.1 L295.7,518.8 L289.2,514.0 L282.5,513.9 L279.2,515.2 L279.8,519.9 L269.8,526.7 L255.4,515.2 L254.5,510.7 L251.7,505.4 L243.4,495.6 L243.2,462.9 L244.6,460.2 L249.9,460.3 L253.4,458.8 L259.7,460.9 L262.4,458.5 L266.4,459.5 L270.3,456.8 L272.8,456.5 L276.2,453.3 L276.9,450.7 L281.7,448.2 L285.4,450.2 L287.0,448.0 L291.5,448.2 L293.2,445.2 L296.7,445.0 L297.4,442.8 L301.1,442.7 L302.5,440.6 L309.5,437.1 L313.7,436.3 L316.7,438.9 L325.3,437.8 L330.6,435.9 L334.7,438.8 L343.0,435.5 L346.6,437.7 L349.4,435.6 L351.7,436.7 L360.8,436.0 Z","CALDAS":"M197.6,304.4 L199.3,307.6 L197.1,315.9 L197.5,320.9 L194.4,326.3 L185.1,325.1 L179.7,326.9 L177.0,332.1 L169.2,333.1 L166.7,335.7 L167.9,338.1 L166.3,342.2 L167.6,345.5 L165.3,348.4 L162.9,347.8 L160.4,343.2 L149.8,341.4 L148.3,337.3 L145.3,343.1 L141.8,341.2 L140.6,335.8 L145.8,330.4 L145.8,326.6 L150.8,327.8 L152.8,325.4 L148.7,321.3 L145.4,322.9 L143.3,322.2 L142.8,317.0 L149.1,313.7 L150.9,315.7 L156.4,315.6 L155.1,305.8 L160.5,309.1 L165.2,308.7 L169.8,320.3 L172.3,316.5 L175.6,315.2 L178.2,312.7 L177.8,310.1 L182.6,306.7 L188.4,305.3 L191.1,307.5 L194.2,307.5 L195.3,304.3 L197.6,304.4 Z","QUINDIO":"M164.7,352.4 L163.4,356.6 L158.9,359.7 L156.0,364.4 L155.4,370.5 L150.6,379.0 L148.1,381.5 L144.1,380.4 L144.9,374.6 L146.5,371.6 L145.8,367.0 L141.9,365.4 L142.9,357.3 L144.8,354.8 L150.2,355.0 L149.8,352.5 L155.8,352.8 L159.9,354.6 L164.7,352.4 Z","RISARALDA":"M142.8,317.0 L143.3,322.2 L145.4,322.9 L148.7,321.3 L152.8,325.4 L150.8,327.8 L145.8,326.6 L145.8,330.4 L140.6,335.8 L141.8,341.2 L145.3,343.1 L148.3,337.3 L149.8,341.4 L160.4,343.2 L162.9,347.8 L165.3,348.4 L164.7,352.4 L159.9,354.6 L155.8,352.8 L146.3,352.3 L139.8,348.1 L137.4,345.1 L133.3,337.3 L134.1,333.2 L131.2,331.5 L127.7,324.7 L128.2,321.3 L132.8,319.1 L133.0,315.1 L136.4,313.5 L137.6,315.7 L142.8,317.0 Z","ANTIOQUIA":"M190.1,193.4 L192.1,196.5 L200.3,200.8 L204.2,207.1 L204.7,215.1 L202.3,218.7 L202.0,224.5 L200.6,227.1 L205.5,232.5 L209.0,230.0 L209.0,227.2 L213.3,228.1 L209.7,232.3 L209.2,239.0 L213.2,247.3 L216.6,248.1 L231.7,234.7 L230.6,239.9 L232.9,244.9 L232.5,248.8 L227.3,252.1 L222.6,258.9 L209.2,267.1 L209.8,273.2 L207.3,278.6 L203.9,281.3 L200.0,288.0 L202.3,290.2 L202.2,293.7 L200.0,295.3 L201.0,298.6 L198.8,299.9 L197.6,304.4 L195.3,304.3 L194.2,307.5 L191.1,307.5 L188.4,305.3 L182.6,306.7 L177.8,310.1 L178.2,312.7 L175.6,315.2 L172.3,316.5 L169.8,320.3 L165.2,308.7 L160.5,309.1 L155.1,305.8 L156.4,315.6 L150.9,315.7 L149.1,313.7 L142.8,317.0 L137.6,315.7 L136.5,311.0 L132.8,308.0 L134.0,306.2 L132.3,300.6 L134.2,298.5 L132.1,293.0 L129.6,293.6 L128.1,291.1 L127.3,285.4 L126.0,284.3 L119.6,285.0 L117.7,286.2 L109.5,285.0 L104.2,286.0 L104.2,284.0 L100.9,279.3 L101.4,271.5 L95.9,267.3 L93.4,263.0 L92.6,257.4 L97.0,255.0 L100.7,254.3 L99.3,247.9 L106.1,246.8 L111.9,248.1 L114.1,240.5 L112.7,236.5 L108.8,233.9 L106.7,227.7 L100.4,222.1 L94.2,221.5 L93.1,219.0 L85.7,212.2 L90.1,207.6 L91.5,201.7 L94.1,199.4 L92.2,190.9 L94.7,201.4 L94.9,206.3 L99.1,207.0 L102.8,206.1 L103.2,194.6 L101.6,190.3 L102.3,184.7 L99.3,179.9 L94.6,177.8 L96.5,174.2 L107.3,171.9 L108.1,169.2 L112.1,167.8 L118.0,162.7 L121.4,173.3 L124.7,173.4 L127.3,178.7 L126.5,185.2 L123.7,187.6 L120.8,193.3 L121.0,195.5 L117.3,199.9 L118.1,202.3 L114.9,210.7 L114.4,223.5 L119.5,230.3 L143.9,232.3 L148.6,220.2 L149.9,221.7 L154.8,221.5 L160.8,212.7 L172.3,199.5 L173.6,200.4 L179.7,200.4 L183.9,198.5 L185.6,199.1 L190.1,193.4 Z","CHOCO":"M92.2,190.9 L94.1,199.4 L91.5,201.7 L90.1,207.6 L85.7,212.2 L93.1,219.0 L94.2,221.5 L100.4,222.1 L106.7,227.7 L108.8,233.9 L112.7,236.5 L114.1,240.5 L111.9,248.1 L106.1,246.8 L99.3,247.9 L100.7,254.3 L97.0,255.0 L92.6,257.4 L93.4,263.0 L95.9,267.3 L101.4,271.5 L100.9,279.3 L104.2,284.0 L104.2,286.0 L109.5,285.0 L117.7,286.2 L119.6,285.0 L126.0,284.3 L127.3,285.4 L128.1,291.1 L129.6,293.6 L132.1,293.0 L134.2,298.5 L132.3,300.6 L134.0,306.2 L132.8,308.0 L136.5,311.0 L136.4,313.5 L133.0,315.1 L132.8,319.1 L128.2,321.3 L127.7,324.7 L131.2,331.5 L134.1,333.2 L132.8,341.9 L130.2,346.8 L127.2,347.2 L122.6,350.8 L123.8,352.5 L119.3,363.1 L111.2,368.2 L116.6,377.0 L114.1,382.1 L110.0,385.3 L105.8,386.6 L97.4,383.5 L95.2,380.7 L91.6,379.5 L89.1,380.7 L84.1,376.7 L77.4,377.5 L75.3,376.0 L70.9,383.3 L67.4,379.2 L67.5,373.3 L71.9,370.5 L75.2,366.1 L76.5,359.1 L77.1,349.7 L75.5,348.0 L74.2,341.3 L73.7,326.3 L72.5,321.0 L73.6,319.2 L69.8,317.0 L66.8,317.5 L68.4,312.7 L72.1,310.9 L75.9,311.2 L79.3,306.7 L79.7,303.2 L76.0,293.7 L69.3,285.0 L72.7,283.4 L75.0,275.9 L75.0,271.5 L76.5,268.8 L70.9,261.6 L67.8,263.8 L65.4,257.5 L63.2,255.4 L59.0,253.7 L61.2,248.2 L51.1,238.2 L55.3,227.1 L59.4,224.9 L57.3,220.1 L57.5,217.2 L61.9,218.4 L63.7,223.5 L65.4,225.0 L68.9,221.5 L77.1,207.2 L83.2,206.3 L79.4,192.9 L76.1,190.0 L73.7,182.5 L70.9,179.8 L75.6,173.1 L80.0,181.1 L85.4,183.9 L89.7,191.0 L92.2,190.9 Z","NARINO":"M49.1,447.0 L49.6,457.5 L52.7,464.4 L53.3,468.2 L57.9,470.2 L66.1,467.0 L69.1,467.4 L70.4,463.2 L76.6,466.1 L77.3,471.3 L76.2,474.0 L82.0,478.5 L78.5,482.7 L76.3,490.6 L80.4,491.9 L94.2,488.6 L98.9,493.9 L94.6,499.8 L94.9,506.1 L92.2,511.7 L87.3,513.5 L87.5,519.1 L90.1,522.1 L86.0,526.4 L82.8,538.7 L85.5,540.0 L85.4,543.6 L87.2,548.1 L86.2,550.5 L77.8,550.8 L76.5,549.8 L67.5,548.5 L67.6,543.3 L69.2,537.6 L65.7,537.8 L59.6,533.1 L61.1,530.5 L58.9,528.7 L51.9,530.9 L47.4,529.9 L44.3,527.4 L36.9,524.2 L36.9,522.6 L33.5,519.7 L31.5,513.2 L26.8,514.6 L22.8,512.9 L21.1,510.8 L17.5,510.5 L0.0,491.9 L6.6,485.1 L9.0,484.1 L13.2,486.8 L18.4,485.7 L21.3,482.8 L18.5,480.8 L19.1,477.5 L15.3,474.9 L13.4,468.7 L20.8,453.8 L30.6,446.4 L39.3,445.2 L42.5,448.4 L44.2,446.7 L49.1,447.0 Z","CORDOBA":"M150.4,138.1 L156.4,144.2 L161.5,146.1 L162.1,150.5 L164.5,149.7 L169.6,153.6 L172.8,154.6 L174.7,159.1 L171.2,162.3 L165.8,164.7 L167.4,169.0 L166.3,172.5 L167.4,176.9 L170.2,180.3 L172.6,180.9 L173.9,184.4 L176.5,181.2 L180.4,181.7 L182.0,179.2 L185.7,179.8 L188.0,184.2 L191.4,187.2 L192.3,189.9 L185.6,199.1 L183.9,198.5 L179.7,200.4 L173.6,200.4 L172.3,199.5 L160.8,212.7 L154.8,221.5 L149.9,221.7 L148.6,220.2 L143.9,232.3 L119.5,230.3 L114.4,223.5 L114.9,210.7 L118.1,202.3 L117.3,199.9 L121.0,195.5 L120.8,193.3 L123.7,187.6 L126.5,185.2 L127.3,178.7 L124.7,173.4 L121.4,173.3 L118.0,162.7 L124.8,157.0 L125.4,154.3 L128.2,151.6 L129.1,146.4 L132.2,144.4 L133.1,141.6 L137.8,139.8 L139.1,136.7 L146.7,139.0 L150.4,138.1 Z","BOLIVAR":"M172.1,75.0 L170.9,78.3 L172.2,82.6 L171.3,87.6 L176.6,93.1 L178.6,92.5 L183.9,96.5 L186.4,99.7 L184.8,105.5 L189.6,107.7 L192.0,110.9 L188.1,114.3 L188.1,118.2 L190.7,121.1 L191.3,126.5 L192.7,129.4 L191.2,131.7 L194.3,137.7 L196.0,137.5 L202.1,142.7 L204.4,146.3 L207.8,144.4 L209.5,147.2 L212.3,146.4 L216.5,149.4 L223.1,155.9 L227.6,155.6 L233.7,158.7 L233.9,162.1 L237.1,165.2 L237.4,168.4 L236.0,172.3 L239.3,181.3 L238.1,195.9 L233.9,199.4 L234.1,203.8 L235.5,205.6 L237.0,212.9 L235.6,215.0 L237.0,218.2 L234.8,223.5 L231.6,226.6 L232.6,228.5 L231.7,234.7 L216.6,248.1 L213.2,247.3 L209.2,239.0 L209.7,232.3 L213.3,228.1 L209.0,227.2 L209.0,230.0 L205.5,232.5 L200.6,227.1 L202.0,224.5 L202.3,218.7 L204.7,215.1 L204.2,207.1 L200.3,200.8 L192.1,196.5 L190.1,193.4 L192.3,189.9 L198.3,188.2 L203.3,183.1 L203.5,180.8 L200.1,169.2 L203.3,165.8 L198.7,158.0 L190.2,154.1 L188.5,150.2 L186.8,149.5 L185.0,140.9 L186.3,138.0 L180.9,135.6 L176.3,129.8 L169.6,125.6 L167.5,128.4 L165.3,126.9 L167.0,119.9 L164.4,116.8 L161.1,115.5 L160.0,109.6 L156.2,107.4 L158.5,103.4 L156.7,99.0 L159.4,97.6 L159.0,85.2 L164.3,80.2 L169.8,78.7 L172.1,75.0 Z","CESAR":"M277.8,91.4 L277.3,106.1 L273.4,114.8 L274.6,117.9 L270.8,126.0 L269.5,131.5 L265.3,134.1 L259.7,144.6 L253.8,152.3 L254.6,154.5 L252.9,163.2 L254.6,166.9 L252.3,168.6 L248.2,174.9 L249.2,178.5 L251.8,182.1 L249.8,184.5 L252.5,186.1 L255.4,185.3 L257.4,187.3 L254.9,191.3 L253.7,196.1 L256.2,197.7 L256.7,201.5 L260.7,203.2 L260.6,205.5 L257.3,207.5 L257.3,211.9 L254.6,215.5 L251.4,217.3 L244.5,214.0 L239.1,213.9 L239.2,211.5 L242.8,207.4 L242.6,205.1 L238.6,199.7 L239.3,181.3 L236.0,172.3 L237.4,168.4 L237.1,165.2 L233.9,162.1 L233.8,159.8 L237.0,154.3 L234.0,151.8 L232.8,149.0 L229.5,148.4 L230.4,143.7 L228.3,142.5 L228.8,139.2 L221.6,134.3 L226.1,129.9 L233.8,129.5 L236.8,127.9 L235.0,120.6 L232.5,118.7 L229.7,114.4 L228.2,114.2 L224.0,108.1 L224.9,103.7 L229.9,95.8 L232.7,93.5 L237.8,93.2 L243.3,90.5 L246.0,85.0 L246.3,79.2 L248.3,77.1 L246.1,73.2 L251.5,71.8 L260.1,72.0 L261.7,73.6 L261.3,77.9 L268.1,80.3 L269.9,82.3 L268.8,86.2 L265.4,89.4 L267.5,93.1 L269.3,91.9 L273.9,93.1 L277.8,91.4 Z","LA GUAJIRA":"M277.8,91.4 L273.9,93.1 L269.3,91.9 L267.5,93.1 L265.4,89.4 L268.8,86.2 L269.9,82.3 L268.1,80.3 L261.3,77.9 L261.7,73.6 L260.1,72.0 L251.5,71.8 L246.1,73.2 L243.1,66.2 L247.1,53.8 L256.8,53.7 L260.8,52.6 L266.8,47.1 L278.6,40.0 L281.2,36.7 L285.9,33.8 L297.9,30.3 L308.0,25.3 L312.5,15.3 L312.3,9.2 L320.4,8.4 L319.1,11.6 L320.7,13.2 L325.2,10.5 L322.1,6.5 L325.2,3.8 L327.7,6.2 L332.9,3.4 L335.9,0.0 L339.7,0.0 L351.5,4.4 L359.1,16.2 L358.2,20.0 L353.6,22.2 L347.1,28.7 L320.1,36.2 L307.6,59.1 L303.0,58.8 L296.8,61.2 L296.8,62.9 L292.4,69.8 L289.8,71.0 L284.6,82.4 L277.8,91.4 Z","MAGDALENA":"M247.1,53.8 L243.1,66.2 L248.3,77.1 L246.3,79.2 L246.0,85.0 L243.3,90.5 L237.8,93.2 L232.7,93.5 L229.9,95.8 L224.9,103.7 L224.0,108.1 L228.2,114.2 L229.7,114.4 L232.5,118.7 L235.0,120.6 L236.8,127.9 L233.8,129.5 L226.1,129.9 L221.6,134.3 L228.8,139.2 L228.3,142.5 L230.4,143.7 L229.5,148.4 L232.8,149.0 L234.0,151.8 L237.0,154.3 L233.8,159.8 L233.7,158.7 L227.6,155.6 L223.1,155.9 L212.3,146.4 L209.5,147.2 L207.8,144.4 L204.4,146.3 L202.1,142.7 L196.0,137.5 L194.3,137.7 L191.2,131.7 L192.7,129.4 L191.3,126.5 L190.7,121.1 L188.1,118.2 L188.1,114.3 L192.0,110.9 L189.6,107.7 L184.8,105.5 L191.0,89.6 L194.3,86.2 L195.0,70.1 L189.0,60.9 L200.6,65.3 L211.6,66.8 L215.8,65.4 L217.9,62.7 L217.0,55.6 L221.2,50.4 L224.3,51.2 L228.8,50.2 L234.3,53.2 L247.1,53.8 Z","SUCRE":"M192.3,189.9 L191.4,187.2 L188.0,184.2 L185.7,179.8 L182.0,179.2 L180.4,181.7 L176.5,181.2 L173.9,184.4 L172.6,180.9 L170.2,180.3 L167.4,176.9 L166.3,172.5 L167.4,169.0 L165.8,164.7 L171.2,162.3 L174.7,159.1 L172.8,154.6 L169.6,153.6 L164.5,149.7 L162.1,150.5 L161.5,146.1 L156.4,144.2 L150.4,138.1 L153.4,137.4 L155.2,134.6 L156.4,128.7 L153.0,122.4 L155.9,113.5 L156.2,107.4 L160.0,109.6 L161.1,115.5 L164.4,116.8 L167.0,119.9 L165.3,126.9 L167.5,128.4 L169.6,125.6 L176.3,129.8 L180.9,135.6 L186.3,138.0 L185.0,140.9 L186.8,149.5 L188.5,150.2 L190.2,154.1 L198.7,158.0 L203.3,165.8 L200.1,169.2 L203.5,180.8 L203.3,183.1 L198.3,188.2 L192.3,189.9 Z","ARAUCA":"M435.9,288.9 L431.0,291.7 L417.3,291.9 L400.8,280.3 L395.6,281.0 L392.5,280.0 L385.7,283.3 L384.5,282.6 L376.9,283.9 L374.0,282.3 L365.1,283.3 L354.4,280.2 L348.6,283.2 L345.3,282.7 L342.1,284.6 L340.1,284.0 L329.0,285.0 L324.3,286.5 L320.6,286.2 L312.5,290.7 L306.2,287.6 L305.5,284.5 L303.2,283.5 L302.1,279.8 L307.0,273.6 L312.5,270.3 L314.7,264.2 L314.3,259.8 L316.5,258.7 L321.2,247.7 L326.4,247.0 L327.4,245.3 L331.8,246.6 L334.8,245.9 L338.2,247.0 L345.0,246.4 L347.1,247.4 L358.5,246.7 L359.3,248.6 L363.3,249.4 L369.1,245.5 L378.1,243.9 L382.2,245.2 L384.9,244.8 L387.0,247.9 L390.2,247.8 L395.1,251.2 L399.6,249.3 L404.5,249.1 L435.9,288.9 Z","BOYACA":"M316.7,246.4 L321.2,247.7 L316.5,258.7 L314.3,259.8 L314.7,264.2 L312.5,270.3 L307.0,273.6 L302.0,279.2 L300.1,285.2 L301.8,287.0 L302.2,292.1 L304.0,296.7 L299.9,298.2 L297.9,300.6 L304.7,303.2 L308.5,309.0 L305.7,311.8 L305.1,316.3 L300.8,313.4 L296.0,319.1 L287.5,326.5 L281.9,322.0 L278.8,323.4 L278.0,327.6 L274.6,332.8 L277.7,336.3 L274.7,340.3 L272.7,339.3 L269.8,348.0 L270.9,351.4 L268.6,354.9 L263.1,354.1 L263.2,351.6 L259.4,351.6 L256.4,348.5 L255.1,344.9 L249.7,344.9 L248.4,342.9 L249.9,337.8 L251.5,336.5 L249.2,326.7 L247.0,325.6 L245.2,320.9 L237.7,316.6 L236.1,314.2 L232.8,316.0 L232.1,319.1 L228.3,322.3 L221.3,319.0 L213.7,311.2 L214.8,305.4 L212.6,301.7 L208.2,304.8 L203.7,303.4 L200.9,305.3 L197.7,305.1 L198.8,299.9 L201.0,298.6 L200.0,295.3 L202.2,293.7 L202.3,290.2 L200.0,288.0 L203.9,281.3 L207.3,289.3 L210.6,292.0 L214.8,290.0 L219.6,297.9 L226.6,302.6 L227.9,305.6 L232.2,305.7 L234.1,307.0 L241.0,304.0 L244.2,306.4 L246.0,299.7 L244.6,298.6 L246.6,293.5 L250.7,288.9 L255.0,291.3 L256.4,293.5 L255.1,298.3 L253.1,298.3 L251.8,302.2 L255.6,305.2 L257.6,301.0 L265.0,300.6 L263.4,297.8 L264.2,293.6 L267.4,295.7 L275.4,290.8 L282.2,284.0 L285.0,283.1 L284.4,279.3 L285.5,277.5 L285.4,271.4 L288.8,273.6 L294.3,271.5 L294.0,267.9 L296.7,263.8 L295.9,252.4 L301.0,254.0 L304.6,251.3 L305.6,248.5 L308.8,248.8 L309.8,246.3 L316.7,246.4 Z","CUNDINAMARCA":"M217.4,385.3 L212.6,393.1 L207.8,397.3 L207.5,394.1 L203.5,392.2 L204.5,387.2 L203.6,383.5 L206.1,379.9 L205.8,377.0 L202.3,372.6 L198.7,375.4 L195.9,375.3 L190.8,371.6 L187.8,372.9 L189.9,364.8 L192.0,361.8 L190.8,358.3 L191.9,355.0 L190.8,351.5 L194.0,349.0 L193.6,345.5 L195.2,335.2 L194.4,326.3 L197.5,320.9 L197.1,315.9 L199.3,307.6 L197.7,305.1 L200.9,305.3 L203.7,303.4 L208.2,304.8 L212.6,301.7 L214.8,305.4 L213.7,311.2 L221.3,319.0 L228.3,322.3 L232.1,319.1 L232.8,316.0 L236.1,314.2 L237.7,316.6 L245.2,320.9 L247.0,325.6 L249.2,326.7 L251.5,336.5 L249.9,337.8 L248.4,342.9 L249.7,344.9 L255.1,344.9 L256.4,348.5 L259.4,351.6 L263.2,351.6 L263.1,354.1 L268.6,354.9 L270.9,351.4 L267.7,373.2 L257.2,370.4 L251.8,372.5 L248.3,371.0 L247.3,365.9 L245.9,364.3 L247.5,361.0 L245.0,359.4 L240.2,362.1 L236.6,365.8 L237.7,371.3 L239.5,372.9 L239.1,376.2 L236.3,375.8 L229.8,380.5 L227.6,380.0 L223.2,384.4 L217.4,385.3 Z","NORTE DE SANTANDER":"M316.7,246.4 L309.8,246.3 L308.8,248.8 L305.6,248.5 L304.6,251.3 L301.0,254.0 L295.9,252.4 L293.7,248.8 L286.0,247.9 L283.0,246.0 L279.8,241.2 L280.6,239.3 L279.2,235.5 L280.6,231.7 L277.8,228.4 L278.2,226.5 L274.3,224.0 L273.7,220.9 L263.4,219.3 L262.1,222.7 L257.2,223.3 L250.3,221.0 L249.8,219.1 L244.5,214.0 L251.4,217.3 L254.6,215.5 L257.3,211.9 L257.3,207.5 L260.6,205.5 L260.7,203.2 L256.7,201.5 L256.2,197.7 L253.7,196.1 L254.9,191.3 L257.4,187.3 L255.4,185.3 L252.5,186.1 L249.8,184.5 L251.8,182.1 L249.2,178.5 L248.2,174.9 L252.3,168.6 L254.6,166.9 L252.9,163.2 L254.6,154.5 L253.8,152.3 L256.6,149.0 L261.9,149.7 L265.3,148.9 L272.9,143.7 L274.9,147.8 L274.2,150.2 L276.4,153.2 L278.7,151.0 L284.0,152.4 L289.0,174.5 L301.1,186.6 L301.4,192.0 L302.7,195.4 L301.8,197.8 L303.1,200.8 L296.7,205.0 L298.6,208.9 L297.2,219.3 L298.2,222.4 L297.1,225.4 L299.5,229.8 L309.8,230.5 L311.8,233.2 L311.1,236.7 L316.7,246.4 Z","META":"M360.8,344.0 L360.8,436.0 L351.7,436.7 L349.4,435.6 L346.6,437.7 L343.0,435.5 L334.7,438.8 L330.6,435.9 L325.3,437.8 L316.7,438.9 L313.7,436.3 L309.5,437.1 L302.5,440.6 L301.1,442.7 L297.4,442.8 L296.7,445.0 L293.2,445.2 L291.5,448.2 L287.0,448.0 L285.4,450.2 L281.7,448.2 L276.9,450.7 L276.2,453.3 L272.8,456.5 L270.3,456.8 L266.4,459.5 L262.4,458.5 L259.7,460.9 L253.4,458.8 L249.9,460.3 L244.6,460.2 L243.2,462.9 L243.3,494.0 L239.7,492.8 L234.3,494.1 L228.1,492.7 L218.4,489.2 L213.2,485.9 L206.4,485.1 L202.2,483.2 L202.3,478.0 L198.5,471.9 L200.8,470.1 L198.2,465.2 L194.0,463.9 L194.1,461.5 L197.2,455.8 L196.8,451.0 L201.0,446.1 L198.9,443.9 L197.3,435.8 L193.2,436.5 L191.3,433.6 L187.8,434.6 L186.9,432.3 L193.7,425.7 L199.8,416.0 L198.7,413.8 L199.8,409.7 L205.0,401.1 L212.6,393.1 L217.4,385.3 L223.2,384.4 L227.6,380.0 L229.8,380.5 L236.3,375.8 L239.1,376.2 L239.5,372.9 L237.7,371.3 L236.6,365.8 L240.2,362.1 L245.0,359.4 L247.5,361.0 L245.9,364.3 L247.3,365.9 L248.3,371.0 L251.8,372.5 L257.2,370.4 L267.7,373.2 L270.9,351.4 L272.5,356.1 L274.8,357.7 L278.0,363.3 L283.7,368.2 L283.8,369.9 L292.4,371.3 L293.6,369.7 L300.4,370.5 L305.0,366.5 L311.6,364.9 L318.9,367.6 L327.3,358.8 L330.9,358.8 L338.0,354.3 L354.7,347.7 L360.8,344.0 Z","HUILA":"M207.8,397.3 L208.9,396.9 L205.0,401.1 L199.8,409.7 L198.7,413.8 L199.8,416.0 L193.7,425.7 L186.9,432.3 L179.1,442.3 L175.6,443.3 L176.3,449.1 L168.2,459.8 L164.8,461.9 L162.1,469.7 L158.0,470.9 L148.9,486.0 L143.8,488.9 L141.2,489.2 L135.2,495.3 L131.2,496.1 L129.1,495.0 L125.7,490.7 L119.5,491.5 L120.0,488.5 L117.1,485.8 L110.1,482.4 L108.4,477.5 L110.1,476.3 L110.0,471.3 L111.6,469.9 L117.5,470.4 L119.3,464.0 L123.0,463.3 L127.3,467.2 L131.3,466.0 L130.2,462.9 L131.1,458.9 L135.3,457.9 L137.7,453.3 L143.0,456.8 L144.9,454.2 L144.1,450.8 L148.3,443.5 L145.7,441.2 L144.9,438.2 L141.5,437.3 L135.5,433.3 L143.2,436.5 L145.8,435.9 L150.8,431.0 L153.8,430.5 L154.0,427.2 L155.8,425.0 L156.1,420.6 L160.5,414.2 L162.9,414.6 L165.7,412.1 L180.2,411.0 L180.7,417.6 L186.5,417.4 L193.0,410.6 L192.6,406.7 L197.1,400.3 L202.5,395.6 L203.5,392.2 L207.5,394.1 L207.8,397.3 Z","SANTANDER":"M244.5,214.0 L249.8,219.1 L250.3,221.0 L257.2,223.3 L262.1,222.7 L263.4,219.3 L273.7,220.9 L274.3,224.0 L278.2,226.5 L277.8,228.4 L280.6,231.7 L279.2,235.5 L280.6,239.3 L279.8,241.2 L283.0,246.0 L286.0,247.9 L293.7,248.8 L295.9,252.4 L296.7,263.8 L294.0,267.9 L294.3,271.5 L288.8,273.6 L285.4,271.4 L285.5,277.5 L284.4,279.3 L285.0,283.1 L282.2,284.0 L275.4,290.8 L267.4,295.7 L264.2,293.6 L263.4,297.8 L265.0,300.6 L257.6,301.0 L255.6,305.2 L251.8,302.2 L253.1,298.3 L255.1,298.3 L256.4,293.5 L255.0,291.3 L250.7,288.9 L246.6,293.5 L244.6,298.6 L246.0,299.7 L244.2,306.4 L241.0,304.0 L234.1,307.0 L232.2,305.7 L227.9,305.6 L226.6,302.6 L219.6,297.9 L214.8,290.0 L210.6,292.0 L207.3,289.3 L203.9,281.3 L207.3,278.6 L209.8,273.2 L209.2,267.1 L222.6,258.9 L227.3,252.1 L232.5,248.8 L232.9,244.9 L230.6,239.9 L232.6,228.5 L231.6,226.6 L234.8,223.5 L237.0,218.2 L235.6,215.0 L237.0,212.9 L235.5,205.6 L234.1,203.8 L233.9,199.4 L238.1,195.9 L238.6,199.7 L242.6,205.1 L242.8,207.4 L239.2,211.5 L239.1,213.9 L244.5,214.0 Z","TOLIMA":"M194.4,326.3 L195.2,335.2 L193.6,345.5 L194.0,349.0 L190.8,351.5 L191.9,355.0 L190.8,358.3 L192.0,361.8 L189.9,364.8 L187.8,372.9 L190.8,371.6 L195.9,375.3 L198.7,375.4 L202.3,372.6 L205.8,377.0 L206.1,379.9 L203.6,383.5 L204.5,387.2 L202.5,395.6 L197.1,400.3 L192.6,406.7 L193.0,410.6 L186.5,417.4 L180.7,417.6 L180.2,411.0 L165.7,412.1 L162.9,414.6 L160.5,414.2 L156.1,420.6 L155.8,425.0 L154.0,427.2 L153.8,430.5 L150.8,431.0 L145.8,435.9 L143.2,436.5 L135.5,433.3 L135.9,430.4 L133.5,428.4 L132.7,421.6 L134.3,420.5 L135.1,416.9 L134.0,414.5 L137.5,405.1 L137.1,402.9 L138.9,398.1 L145.6,388.2 L148.1,381.5 L150.6,379.0 L155.4,370.5 L156.0,364.4 L158.9,359.7 L163.4,356.6 L165.3,348.4 L167.6,345.5 L166.3,342.2 L167.9,338.1 L166.7,335.7 L169.2,333.1 L177.0,332.1 L179.7,326.9 L185.1,325.1 L194.4,326.3 Z","ATLANTICO":"M186.4,99.7 L183.9,96.5 L178.6,92.5 L176.6,93.1 L171.3,87.6 L172.2,82.6 L170.9,78.3 L172.1,75.0 L180.3,70.3 L182.1,66.6 L189.0,60.9 L195.0,70.1 L194.3,86.2 L191.0,89.6 L186.4,99.7 Z"},"centroids":{"CAQUETA":[229.7,531.1],"CAUCA":[99.3,458.3],"PUTUMAYO":[143.5,547.0],"VALLE DEL CAUCA":[113.2,391.6],"GUAINIA":[463.7,443.1],"VICHADA":[436.5,352.5],"CASANARE":[337.0,320.9],"AMAZONAS":[341.5,637.9],"VAUPES":[384.2,538.0],"GUAVIARE":[312.9,479.5],"CALDAS":[168.3,323.9],"QUINDIO":[150.9,364.3],"RISARALDA":[143.9,335.6],"ANTIOQUIA":[156.6,251.7],"CHOCO":[94.2,296.5],"NARINO":[51.7,495.9],"CORDOBA":[146.3,186.1],"BOLIVAR":[204.9,168.8],"CESAR":[249.7,132.2],"LA GUAJIRA":[299.1,44.1],"MAGDALENA":[216.0,99.9],"SUCRE":[177.6,154.2],"ARAUCA":[365.8,267.8],"BOYACA":[268.5,304.1],"CUNDINAMARCA":[223.0,348.9],"NORTE DE SANTANDER":[278.7,198.3],"META":[275.2,414.8],"HUILA":[155.8,450.2],"SANTANDER":[251.3,262.0],"TOLIMA":[170.6,383.4],"ATLANTICO":[184.1,80.2]},"W":552.8879414618557,"H":760.0},"deptLineas":{"AMAZONAS":{"Reemplazo de rodilla":{"valor":77747930.7,"cant":11.2},"Reemplazo de hombro":{"valor":14283634.200000001,"cant":1.0},"Biológicos":{"valor":46609379.300000004,"cant":19.9},"Fijación externa":{"valor":42175392.6,"cant":4.0},"Trauma (especial + básico)":{"valor":137711581.70000002,"cant":68.1},"Columna":{"valor":87887195.0,"cant":15.0},"Medicina deportiva":{"valor":99879491.80000001,"cant":45.3},"Cadera y otros reemplazos":{"valor":92301310.2,"cant":12.0},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":67571974.80000001,"cant":37.0},"Suministros":{"valor":120707563.9,"cant":15.9}},"ANTIOQUIA":{"Reemplazo de rodilla":{"valor":1417704082.3000002,"cant":231.9},"Reemplazo de hombro":{"valor":128971606.50000001,"cant":8.5},"Biológicos":{"valor":252298333.10000002,"cant":92.1},"Fijación externa":{"valor":476686227.6,"cant":47.8},"Trauma (especial + básico)":{"valor":1377806328.8000002,"cant":489.5},"Columna":{"valor":337671694.8,"cant":58.0},"Medicina deportiva":{"valor":1577168061.7,"cant":639.5},"Cadera y otros reemplazos":{"valor":1609231913.3000002,"cant":191.0},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":458353504.40000004,"cant":160.3},"Suministros":{"valor":3573998939.5000005,"cant":450.2}},"ARAUCA":{"Reemplazo de rodilla":{"valor":502240929.3,"cant":72.5},"Reemplazo de hombro":{"valor":92270312.2,"cant":6.2},"Biológicos":{"valor":301090171.8,"cant":128.8},"Fijación externa":{"valor":272447225.6,"cant":25.7},"Trauma (especial + básico)":{"valor":889597852.0000001,"cant":439.7},"Columna":{"valor":567739173.1,"cant":96.7},"Medicina deportiva":{"valor":645207763.2,"cant":292.7},"Cadera y otros reemplazos":{"valor":596253754.8000001,"cant":77.7},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":436505653.1,"cant":239.1},"Suministros":{"valor":779754236.8000001,"cant":102.7}},"ATLANTICO":{"Reemplazo de rodilla":{"valor":208237114.8,"cant":28.5},"Reemplazo de hombro":{"valor":188415498.70000002,"cant":11.9},"Biológicos":{"valor":714713783.3000001,"cant":238.7},"Fijación externa":{"valor":309267355.1,"cant":40.4},"Trauma (especial + básico)":{"valor":1205108577.2,"cant":521.5},"Columna":{"valor":363817333.0,"cant":55.1},"Medicina deportiva":{"valor":120519633.30000001,"cant":56.0},"Cadera y otros reemplazos":{"valor":552020251.2,"cant":81.7},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":639079673.1,"cant":292.9},"Suministros":{"valor":1578051924.9,"cant":199.2}},"BOLIVAR":{"Reemplazo de rodilla":{"valor":701723129.8000001,"cant":109.5},"Reemplazo de hombro":{"valor":128586188.50000001,"cant":7.2},"Biológicos":{"valor":351639245.1,"cant":141.2},"Fijación externa":{"valor":283569719.40000004,"cant":41.6},"Trauma (especial + básico)":{"valor":1212981675.4,"cant":596.5},"Columna":{"valor":660432548.6,"cant":88.7},"Medicina deportiva":{"valor":684795655.5,"cant":287.9},"Cadera y otros reemplazos":{"valor":640831851.0,"cant":86.0},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":777170876.9000001,"cant":374.8},"Suministros":{"valor":1042852765.9000001,"cant":113.2}},"BOYACA":{"Reemplazo de rodilla":{"valor":1375949581.6000001,"cant":198.7},"Reemplazo de hombro":{"valor":252785647.4,"cant":17.0},"Biológicos":{"valor":824872827.9000001,"cant":352.9},"Fijación externa":{"valor":746402023.4000001,"cant":70.5},"Trauma (especial + básico)":{"valor":2437160577.5,"cant":1204.7},"Columna":{"valor":1555389919.6000001,"cant":264.8},"Medicina deportiva":{"valor":1767624463.0000002,"cant":801.9},"Cadera y otros reemplazos":{"valor":1633509053.0000002,"cant":212.8},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":1195859867.4,"cant":655.1},"Suministros":{"valor":2136230748.3000002,"cant":281.5}},"CALDAS":{"Reemplazo de rodilla":{"valor":2230001819.1000004,"cant":314.2},"Reemplazo de hombro":{"valor":346473252.40000004,"cant":20.6},"Biológicos":{"valor":522387895.70000005,"cant":205.0},"Fijación externa":{"valor":1207922388.2,"cant":104.7},"Trauma (especial + básico)":{"valor":2795343354.1000004,"cant":1429.2},"Columna":{"valor":895654442.1,"cant":126.8},"Medicina deportiva":{"valor":2366548758.2000003,"cant":1031.0},"Cadera y otros reemplazos":{"valor":2979163267.3,"cant":392.3},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":1236151479.2,"cant":644.6},"Suministros":{"valor":1886325549.9,"cant":258.1}},"CAQUETA":{"Reemplazo de rodilla":{"valor":150702019.60000002,"cant":21.8},"Reemplazo de hombro":{"valor":27686557.8,"cant":1.9},"Biológicos":{"valor":90344881.0,"cant":38.6},"Fijación externa":{"valor":81750301.60000001,"cant":7.7},"Trauma (especial + básico)":{"valor":266932034.60000002,"cant":131.9},"Columna":{"valor":170355372.0,"cant":29.0},"Medicina deportiva":{"valor":193600536.8,"cant":87.8},"Cadera y otros reemplazos":{"valor":178911434.9,"cant":23.3},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":130977544.50000001,"cant":71.8},"Suministros":{"valor":233972445.3,"cant":30.8}},"CASANARE":{"Reemplazo de rodilla":{"valor":346467481.8,"cant":50.0},"Reemplazo de hombro":{"valor":63652046.7,"cant":4.3},"Biológicos":{"valor":207705003.00000003,"cant":88.8},"Fijación externa":{"valor":187945861.4,"cant":17.7},"Trauma (especial + básico)":{"valor":613683015.0,"cant":303.3},"Columna":{"valor":391650999.3,"cant":66.7},"Medicina deportiva":{"valor":445092178.3,"cant":201.9},"Cadera y otros reemplazos":{"valor":411321588.70000005,"cant":53.6},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":301120450.40000004,"cant":165.0},"Suministros":{"valor":537908145.5,"cant":70.9}},"CAUCA":{"Reemplazo de rodilla":{"valor":646750167.8000001,"cant":93.4},"Reemplazo de hombro":{"valor":118819149.9,"cant":8.0},"Biológicos":{"valor":387722520.90000004,"cant":165.9},"Fijación externa":{"valor":350838171.20000005,"cant":33.1},"Trauma (especial + básico)":{"valor":1145560879.1000001,"cant":566.3},"Columna":{"valor":731094151.7,"cant":124.5},"Medicina deportiva":{"valor":830852695.2,"cant":376.9},"Cadera y otros reemplazos":{"valor":767813202.2,"cant":100.0},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":562100952.6,"cant":307.9},"Suministros":{"valor":1004112079.3000001,"cant":132.3}},"CESAR":{"Reemplazo de rodilla":{"valor":605471068.4000001,"cant":80.8},"Reemplazo de hombro":{"valor":0.0,"cant":0.0},"Biológicos":{"valor":285180549.5,"cant":99.2},"Fijación externa":{"valor":553504437.2,"cant":42.2},"Trauma (especial + básico)":{"valor":1098487853.1000001,"cant":602.5},"Columna":{"valor":388666235.1,"cant":38.6},"Medicina deportiva":{"valor":902832026.8000001,"cant":347.2},"Cadera y otros reemplazos":{"valor":909340368.2,"cant":101.0},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":609944800.3000001,"cant":293.9},"Suministros":{"valor":961426260.3000001,"cant":113.9}},"CHOCO":{"Reemplazo de rodilla":{"valor":483911531.40000004,"cant":69.9},"Reemplazo de hombro":{"valor":88902886.60000001,"cant":6.0},"Biológicos":{"valor":290101816.40000004,"cant":124.1},"Fijación externa":{"valor":262504201.3,"cant":24.8},"Trauma (especial + básico)":{"valor":857131774.4000001,"cant":423.7},"Columna":{"valor":547019401.5,"cant":93.1},"Medicina deportiva":{"valor":621660758.4000001,"cant":282.0},"Cadera y otros reemplazos":{"valor":574493337.0,"cant":74.8},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":420575279.3,"cant":230.4},"Suministros":{"valor":751296926.6,"cant":99.0}},"CORDOBA":{"Reemplazo de rodilla":{"valor":1693786696.8000002,"cant":169.5},"Reemplazo de hombro":{"valor":442140999.3,"cant":25.6},"Biológicos":{"valor":1202393770.6000001,"cant":617.3},"Fijación externa":{"valor":739916394.8000001,"cant":67.2},"Trauma (especial + básico)":{"valor":3018849397.3,"cant":962.7},"Columna":{"valor":2354738644.5,"cant":307.0},"Medicina deportiva":{"valor":2355414835.4,"cant":841.1},"Cadera y otros reemplazos":{"valor":863879107.3000001,"cant":115.1},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":1119856230.9,"cant":521.3},"Suministros":{"valor":1711579115.4,"cant":239.9}},"CUNDINAMARCA":{"Reemplazo de rodilla":{"valor":2368281411.1000004,"cant":294.6},"Reemplazo de hombro":{"valor":630204526.6,"cant":50.0},"Biológicos":{"valor":873621776.5000001,"cant":507.7},"Fijación externa":{"valor":1162689964.7,"cant":110.8},"Trauma (especial + básico)":{"valor":4499134677.400001,"cant":2716.2},"Columna":{"valor":2083121971.7000003,"cant":343.9},"Medicina deportiva":{"valor":4141887976.6000004,"cant":2143.9},"Cadera y otros reemplazos":{"valor":3805833884.6000004,"cant":469.2},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":2679942233.1000004,"cant":1810.8},"Suministros":{"valor":3062046864.8,"cant":521.6}},"GUAINIA":{"Reemplazo de rodilla":{"valor":119768958.10000001,"cant":17.3},"Reemplazo de hombro":{"valor":22003621.200000003,"cant":1.5},"Biológicos":{"valor":71800711.4,"cant":30.7},"Fijación externa":{"valor":64970252.60000001,"cant":6.1},"Trauma (especial + básico)":{"valor":212141626.4,"cant":104.9},"Columna":{"valor":135388267.3,"cant":23.0},"Medicina deportiva":{"valor":153862134.8,"cant":69.8},"Cadera y otros reemplazos":{"valor":142188114.20000002,"cant":18.5},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":104093123.2,"cant":57.0},"Suministros":{"valor":185947314.3,"cant":24.5}},"GUAVIARE":{"Reemplazo de rodilla":{"valor":190141068.70000002,"cant":27.5},"Reemplazo de hombro":{"valor":34932190.7,"cant":2.4},"Biológicos":{"valor":113988334.9,"cant":48.8},"Fijación externa":{"valor":103144533.80000001,"cant":9.7},"Trauma (especial + básico)":{"valor":336788733.6,"cant":166.5},"Columna":{"valor":214937746.10000002,"cant":36.6},"Medicina deportiva":{"valor":244266221.10000002,"cant":110.8},"Cadera y otros reemplazos":{"valor":225732949.20000002,"cant":29.4},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":165254654.4,"cant":90.5},"Suministros":{"valor":295203547.1,"cant":38.9}},"HUILA":{"Reemplazo de rodilla":{"valor":1261974652.4,"cant":182.2},"Reemplazo de hombro":{"valor":231846488.50000003,"cant":15.6},"Biológicos":{"valor":756545599.7,"cant":323.6},"Fijación externa":{"valor":684574818.4000001,"cant":64.6},"Trauma (especial + básico)":{"valor":2235281666.2000003,"cant":1104.9},"Columna":{"valor":1426551292.1000001,"cant":242.9},"Medicina deportiva":{"valor":1621205672.9,"cant":735.5},"Cadera y otros reemplazos":{"valor":1498199532.5000002,"cant":195.2},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":1096802427.6000001,"cant":600.9},"Suministros":{"valor":1959278953.5000002,"cant":258.1}},"LA GUAJIRA":{"Reemplazo de rodilla":{"valor":363953110.40000004,"cant":52.6},"Reemplazo de hombro":{"valor":66864458.10000001,"cant":4.5},"Biológicos":{"valor":218187523.4,"cant":93.3},"Fijación externa":{"valor":197431172.4,"cant":18.6},"Trauma (especial + básico)":{"valor":644654561.1,"cant":318.7},"Columna":{"valor":411416964.20000005,"cant":70.0},"Medicina deportiva":{"valor":467555228.8,"cant":212.1},"Cadera y otros reemplazos":{"valor":432080294.8,"cant":56.3},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":316317490.5,"cant":173.3},"Suministros":{"valor":565055461.3000001,"cant":74.4}},"MAGDALENA":{"Reemplazo de rodilla":{"valor":598282736.7,"cant":98.4},"Reemplazo de hombro":{"valor":0.0,"cant":0.0},"Biológicos":{"valor":670503666.8000001,"cant":242.6},"Fijación externa":{"valor":309659663.5,"cant":51.2},"Trauma (especial + básico)":{"valor":1031633721.8000001,"cant":385.5},"Columna":{"valor":859165314.7,"cant":223.7},"Medicina deportiva":{"valor":510359905.00000006,"cant":223.7},"Cadera y otros reemplazos":{"valor":242000168.3,"cant":39.1},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":457490243.1,"cant":217.0},"Suministros":{"valor":747596861.0000001,"cant":103.8}},"META":{"Reemplazo de rodilla":{"valor":413066328.40000004,"cant":59.0},"Reemplazo de hombro":{"valor":28393532.200000003,"cant":2.5},"Biológicos":{"valor":224589110.9,"cant":88.5},"Fijación externa":{"valor":421265904.40000004,"cant":36.9},"Trauma (especial + básico)":{"valor":945714126.5000001,"cant":361.4},"Columna":{"valor":191383775.00000003,"cant":59.0},"Medicina deportiva":{"valor":725078311.1,"cant":313.4},"Cadera y otros reemplazos":{"valor":284728933.5,"cant":36.9},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":471003803.6,"cant":215.1},"Suministros":{"valor":870830962.1,"cant":76.2}},"NARINO":{"Reemplazo de rodilla":{"valor":515300625.40000004,"cant":74.4},"Reemplazo de hombro":{"valor":94669603.60000001,"cant":6.4},"Biológicos":{"valor":308919374.5,"cant":132.1},"Fijación externa":{"valor":279531630.40000004,"cant":26.4},"Trauma (especial + básico)":{"valor":912729933.5000001,"cant":451.2},"Columna":{"valor":582502011.3000001,"cant":99.2},"Medicina deportiva":{"valor":661985005.0,"cant":300.3},"Cadera y otros reemplazos":{"valor":611758052.4000001,"cant":79.7},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":447856044.90000004,"cant":245.3},"Suministros":{"valor":800030070.4000001,"cant":105.4}},"NORTE DE SANTANDER":{"Reemplazo de rodilla":{"valor":1775841090.1000001,"cant":256.4},"Reemplazo de hombro":{"valor":326252608.0,"cant":22.0},"Biológicos":{"valor":1064605187.8000001,"cant":455.4},"Fijación externa":{"valor":963328454.0000001,"cant":91.0},"Trauma (especial + básico)":{"valor":3145471283.9,"cant":1554.8},"Columna":{"valor":2007432080.5000002,"cant":341.7},"Medicina deportiva":{"valor":2281348237.3,"cant":1035.0},"Cadera y otros reemplazos":{"valor":2108254936.7000003,"cant":274.7},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":1543411996.5000002,"cant":845.5},"Suministros":{"valor":2757082375.3,"cant":363.3}},"PUTUMAYO":{"Reemplazo de rodilla":{"valor":171824888.4,"cant":24.8},"Reemplazo de hombro":{"valor":31567192.8,"cant":2.1},"Biológicos":{"valor":103007903.9,"cant":44.1},"Fijación externa":{"valor":93208680.4,"cant":8.8},"Trauma (especial + básico)":{"valor":304346068.40000004,"cant":150.4},"Columna":{"valor":194232915.8,"cant":33.1},"Medicina deportiva":{"valor":220736195.9,"cant":100.1},"Cadera y otros reemplazos":{"valor":203988224.00000003,"cant":26.6},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":149335769.0,"cant":81.8},"Suministros":{"valor":266766759.60000002,"cant":35.1}},"QUINDIO":{"Reemplazo de rodilla":{"valor":478703514.3,"cant":69.1},"Reemplazo de hombro":{"valor":87946084.60000001,"cant":5.9},"Biológicos":{"valor":286979644.6,"cant":122.8},"Fijación externa":{"valor":259679043.8,"cant":24.5},"Trauma (especial + básico)":{"valor":847907038.0000001,"cant":419.1},"Columna":{"valor":541132198.2,"cant":92.1},"Medicina deportiva":{"valor":614970238.3000001,"cant":279.0},"Cadera y otros reemplazos":{"valor":568310449.3000001,"cant":74.0},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":416048908.00000006,"cant":227.9},"Suministros":{"valor":743211219.3000001,"cant":97.9}},"RISARALDA":{"Reemplazo de rodilla":{"valor":551480123.7,"cant":90.2},"Reemplazo de hombro":{"valor":135240432.8,"cant":7.7},"Biológicos":{"valor":691492121.1,"cant":316.5},"Fijación externa":{"valor":514788853.70000005,"cant":32.3},"Trauma (especial + básico)":{"valor":1151945290.1000001,"cant":590.3},"Columna":{"valor":2075863869.2000003,"cant":373.9},"Medicina deportiva":{"valor":903909866.2,"cant":407.2},"Cadera y otros reemplazos":{"valor":574962961.1,"cant":89.6},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":438307857.90000004,"cant":204.4},"Suministros":{"valor":658587362.4000001,"cant":62.9}},"SAN ANDRES":{"Reemplazo de rodilla":{"valor":73266922.30000001,"cant":10.6},"Reemplazo de hombro":{"valor":13460396.4,"cant":0.9},"Biológicos":{"valor":43923044.0,"cant":18.8},"Fijación externa":{"valor":39744609.300000004,"cant":3.8},"Trauma (especial + básico)":{"valor":129774562.50000001,"cant":64.1},"Columna":{"valor":82821808.30000001,"cant":14.1},"Medicina deportiva":{"valor":94122928.9,"cant":42.7},"Cadera y otros reemplazos":{"valor":86981516.60000001,"cant":11.3},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":63677457.800000004,"cant":34.9},"Suministros":{"valor":113750572.10000001,"cant":15.0}},"SANTANDER":{"Reemplazo de rodilla":{"valor":3494558342.0000005,"cant":547.9},"Reemplazo de hombro":{"valor":168098870.5,"cant":9.6},"Biológicos":{"valor":3494108855.6000004,"cant":1261.5},"Fijación externa":{"valor":633128762.2,"cant":35.0},"Trauma (especial + básico)":{"valor":5832121132.200001,"cant":2672.7},"Columna":{"valor":5229261910.400001,"cant":1009.8},"Medicina deportiva":{"valor":3463646628.2000003,"cant":1255.1},"Cadera y otros reemplazos":{"valor":3299707053.5000005,"cant":430.1},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":1825279095.2,"cant":942.9},"Suministros":{"valor":3261870818.8,"cant":465.1}},"SUCRE":{"Reemplazo de rodilla":{"valor":488345548.90000004,"cant":51.3},"Reemplazo de hombro":{"valor":0.0,"cant":0.0},"Biológicos":{"valor":270868863.1,"cant":131.9},"Fijación externa":{"valor":69632354.0,"cant":11.7},"Trauma (especial + básico)":{"valor":538395625.9000001,"cant":258.0},"Columna":{"valor":1109888740.4,"cant":107.0},"Medicina deportiva":{"valor":149631072.8,"cant":77.7},"Cadera y otros reemplazos":{"valor":432463721.8,"cant":61.6},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":438594775.3,"cant":159.8},"Suministros":{"valor":525710307.1,"cant":77.7}},"TOLIMA":{"Reemplazo de rodilla":{"valor":1520353397.2,"cant":259.3},"Reemplazo de hombro":{"valor":208308092.3,"cant":12.4},"Biológicos":{"valor":519937650.1,"cant":251.6},"Fijación externa":{"valor":633002211.6,"cant":45.0},"Trauma (especial + básico)":{"valor":2546066391.0,"cant":1080.8},"Columna":{"valor":1034742989.5000001,"cant":203.4},"Medicina deportiva":{"valor":1901384079.1000001,"cant":830.8},"Cadera y otros reemplazos":{"valor":1776471627.7,"cant":226.7},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":1243354965.6000001,"cant":740.7},"Suministros":{"valor":2885066288.5,"cant":351.0}},"VALLE DEL CAUCA":{"Reemplazo de rodilla":{"valor":1723031807.2,"cant":308.2},"Reemplazo de hombro":{"valor":446172255.1,"cant":28.3},"Biológicos":{"valor":980647747.2,"cant":262.2},"Fijación externa":{"valor":1881584348.6000001,"cant":216.1},"Trauma (especial + básico)":{"valor":3441193237.9,"cant":1644.0},"Columna":{"valor":1010892857.7,"cant":148.8},"Medicina deportiva":{"valor":1094154360.2,"cant":478.3},"Cadera y otros reemplazos":{"valor":1008059191.7,"cant":148.8},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":1333054682.3000002,"cant":584.6},"Suministros":{"valor":5623245976.700001,"cant":612.9}},"VAUPES":{"Reemplazo de rodilla":{"valor":64152893.2,"cant":9.3},"Reemplazo de hombro":{"valor":11785991.8,"cant":0.8},"Biológicos":{"valor":38459242.800000004,"cant":16.5},"Fijación externa":{"valor":34800584.5,"cant":3.3},"Trauma (especial + básico)":{"valor":113631272.7,"cant":56.2},"Columna":{"valor":72519200.60000001,"cant":12.3},"Medicina deportiva":{"valor":82414519.0,"cant":37.4},"Cadera y otros reemplazos":{"valor":76161462.30000001,"cant":9.9},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":55756309.400000006,"cant":30.5},"Suministros":{"valor":99600584.60000001,"cant":13.1}},"VICHADA":{"Reemplazo de rodilla":{"valor":99591198.30000001,"cant":14.4},"Reemplazo de hombro":{"valor":18296619.0,"cant":1.2},"Biológicos":{"valor":59704275.400000006,"cant":25.5},"Fijación externa":{"valor":54024560.7,"cant":5.1},"Trauma (especial + básico)":{"valor":176401625.4,"cant":87.2},"Columna":{"valor":112579085.30000001,"cant":19.2},"Medicina deportiva":{"valor":127940617.2,"cant":58.0},"Cadera y otros reemplazos":{"valor":118233347.10000001,"cant":15.4},"Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)":{"valor":86556309.4,"cant":47.4},"Suministros":{"valor":154620331.8,"cant":20.4}}},"st":{"poblacion":5432244,"totalValor":121121517268.40001,"totalCant":35311,"fase1Valor":27832548349.100002,"fase1Cant":5558,"fase2Valor":93288968919.3,"fase2Cant":29753,"suministrosValor":18580174463.4,"suministrosCant":2448,"medDeporValor":15374168231.400002,"medDeporCant":6975}};
+</script>
+<script>
+// ── FORMAT HELPERS ──────────────────────────────────────────
+function fmt(v) { // v in COP
+  const mm = v/1e9; // mil MM
+  if (mm>=100) return '$'+Math.round(mm)+' mil MM';
+  if (mm>=10)  return '$'+mm.toFixed(1)+' mil MM';
+  if (mm>=1)   return '$'+mm.toFixed(2)+' mil MM';
+  return '$'+Math.round(mm*1000)+' M';
+}
+function fmtN(n){ return Math.round(n).toLocaleString('es-CO'); }
+function fmtPC(v){ return '$'+Math.round(v).toLocaleString('es-CO'); } // per-capita, full COP
+function pct(a,b){ return b>0 ? (a/b*100).toFixed(1)+'%' : '—'; }
+
+const D = window.__PAYLOAD__;
+const LINE_COLOR_HEX = {
+  'Reemplazo de rodilla':'#2a78d6','Reemplazo de hombro':'#eb6834','Biológicos':'#1baf7a',
+  'Fijación externa':'#eda100','Medicina deportiva':'#e87ba4','Suministros':'#008300','Otras líneas Fase 2':'#4a3aa7'
+};
+
+// ── GLOBAL STATE ─────────────────────────────────────────────
+// D.lineas/D.kpis/D.st/D.departamentos/D.deptLineas already include the +10% EPS modelo
+// adjustment baked into every "valor" field (cant/población untouched).
+const state = { priceFactor: 1.40, mapMetric:'valor', mapScope:'total', qnaPct: {} };
+const DEFAULT_QNA_PCT = {
+  'Reemplazo de rodilla': 30,
+  'Reemplazo de hombro': 80,
+  'Biológicos': 100,
+  'Fijación externa': 80,
+  'Trauma (especial + básico)': 10,
+  'Columna': 0,
+  'Medicina deportiva': 0,
+  'Cadera y otros reemplazos': 0,
+  'Otros osteosíntesis (mano/pie, craneomaxilofacial, tórax, consumibles)': 0,
+  'Suministros': 0
+};
+D.lineas.forEach(l=>{ state.qnaPct[l.linea] = DEFAULT_QNA_PCT[l.linea] ?? 0; });
+
+function nv(base){ return base * state.priceFactor; } // "Nueva EPS valor" adjusted by sobrecosto
+function lineaByName(n){ return D.lineas.find(x=>x.linea===n); }
+function qFrac(linea){ return (state.qnaPct[linea]||0)/100; }
+
+// ── EPS MODELO vs NUEVA EPS CONTRAST ─────────────────────────────────
+function renderContrast(){
+  document.getElementById('st-pob').textContent = fmtN(D.st.poblacion);
+  document.getElementById('st-valor').textContent = fmt(D.st.totalValor);
+  document.getElementById('st-cant').textContent = fmtN(D.st.totalCant);
+  document.getElementById('st-pc').textContent = fmtPC(D.st.totalValor/D.st.poblacion)+' / afiliado';
+
+  document.getElementById('ne-pob').textContent = fmtN(D.kpis.poblacion);
+  document.getElementById('ne-valor').textContent = fmt(nv(D.kpis.totalValor));
+  document.getElementById('ne-cant').textContent = fmtN(D.kpis.totalCant);
+  document.getElementById('ne-pc').textContent = fmtPC(nv(D.kpis.totalValor)/D.kpis.poblacion)+' / afiliado';
+}
+
+// ── KPI HEADER / FASES ───────────────────────────────────────
+function faseAgg(faseName){
+  let valorQ=0, cantQ=0;
+  D.lineas.filter(l=>l.fase===faseName).forEach(l=>{
+    valorQ += nv(l.valor)*qFrac(l.linea);
+    cantQ += l.cant*qFrac(l.linea);
+  });
+  return {valorQ, cantQ};
+}
+
+function renderKpis(){
+  document.getElementById('k-total').textContent = fmt(nv(D.kpis.totalValor));
+  document.getElementById('k-cant').textContent  = fmtN(D.kpis.totalCant);
+  document.getElementById('k-f1').textContent    = fmt(nv(D.kpis.fase1Valor));
+  document.getElementById('k-f2').textContent    = fmt(nv(D.kpis.fase2Valor));
+
+  document.getElementById('f1-v').textContent = fmt(nv(D.kpis.fase1Valor));
+  document.getElementById('f1-vp').textContent = pct(D.kpis.fase1Valor, D.kpis.totalValor)+' del valor total';
+  document.getElementById('f1-c').textContent = fmtN(D.kpis.fase1Cant);
+  document.getElementById('f1-cp').textContent = pct(D.kpis.fase1Cant, D.kpis.totalCant)+' de las cirugías';
+  document.getElementById('f2-v').textContent = fmt(nv(D.kpis.fase2Valor));
+  document.getElementById('f2-vp').textContent = pct(D.kpis.fase2Valor, D.kpis.totalValor)+' del valor total';
+  document.getElementById('f2-c').textContent = fmtN(D.kpis.fase2Cant);
+  document.getElementById('f2-cp').textContent = pct(D.kpis.fase2Cant, D.kpis.totalCant)+' de las cirugías';
+
+  const a1 = faseAgg('Fase 1'), a2 = faseAgg('Fase 2');
+  document.getElementById('f1-vq').textContent = fmt(a1.valorQ);
+  document.getElementById('f1-vqp').textContent = pct(a1.valorQ, nv(D.kpis.fase1Valor))+' de Fase 1';
+  document.getElementById('f1-cq').textContent = fmtN(a1.cantQ)+' cx';
+  document.getElementById('f2-vq').textContent = fmt(a2.valorQ);
+  document.getElementById('f2-vqp').textContent = pct(a2.valorQ, nv(D.kpis.fase2Valor))+' de Fase 2';
+  document.getElementById('f2-cq').textContent = fmtN(a2.cantQ)+' cx';
+
+  document.getElementById('md-v').textContent = fmt(nv(D.kpis.medDeporValor));
+  document.getElementById('md-c').textContent = fmtN(D.kpis.medDeporCant)+' cirugías / año';
+  document.getElementById('md-pct').textContent = pct(D.kpis.medDeporValor, D.kpis.totalValor);
+  document.getElementById('su-v').textContent = fmt(nv(D.kpis.suministrosValor));
+  document.getElementById('su-c').textContent = fmtN(D.kpis.suministrosCant)+' unidades / año';
+  document.getElementById('su-pct').textContent = pct(D.kpis.suministrosValor, D.kpis.totalValor);
+}
+
+// ── LINEAS TABLE (con % QNA editable por línea) ───────────────
+function renderLineasTable(){
+  let rows='';
+  D.lineas.forEach(l=>{
+    const badge = l.fase==='Fase 1' ? '<span class="pill pill-b">Fase 1</span>' : '<span class="pill pill-v">Fase 2</span>';
+    const p = state.qnaPct[l.linea];
+    const valorQ = nv(l.valor)*(p/100);
+    const cantQ = l.cant*(p/100);
+    rows += `<tr>
+      <td>${l.linea}</td>
+      <td>${badge}</td>
+      <td>${fmt(nv(l.valor))}</td>
+      <td>${fmtN(l.cant)}</td>
+      <td><span class="adj-wrap"><input type="number" class="qna-pct-input" data-linea="${l.linea}" value="${p}" min="0" max="100" step="5">%</span></td>
+      <td class="vq-cell">${fmt(valorQ)}</td>
+      <td class="vq-cell">${fmtN(cantQ)}</td>
+    </tr>`;
+  });
+  const totQV = D.lineas.reduce((s,l)=>s+nv(l.valor)*(state.qnaPct[l.linea]/100),0);
+  const totQC = D.lineas.reduce((s,l)=>s+l.cant*(state.qnaPct[l.linea]/100),0);
+  rows += `<tr class="tot-row">
+    <td>TOTAL</td><td>—</td>
+    <td>${fmt(nv(D.kpis.totalValor))}</td>
+    <td>${fmtN(D.kpis.totalCant)}</td>
+    <td>—</td>
+    <td class="vq-cell">${fmt(totQV)}</td>
+    <td class="vq-cell">${fmtN(totQC)}</td>
+  </tr>`;
+  document.getElementById('lin-tbody').innerHTML = rows;
+
+  document.querySelectorAll('.qna-pct-input').forEach(inp=>{
+    inp.addEventListener('input', ()=>{
+      let v = parseFloat(inp.value); if(isNaN(v)||v<0) v=0; if(v>100) v=100;
+      state.qnaPct[inp.dataset.linea] = v;
+      renderKpis();
+      renderLineasTableInPlace();
+      renderDeptTable();
+      updateCoverage();
+    });
+  });
+}
+// re-render only the numeric cells (valor QNA / cirugías QNA / total row) without losing input focus
+function renderLineasTableInPlace(){
+  const rows = document.querySelectorAll('#lin-tbody tr:not(.tot-row)');
+  rows.forEach((tr,i)=>{
+    const l = D.lineas[i];
+    const p = state.qnaPct[l.linea];
+    const valorQ = nv(l.valor)*(p/100);
+    const cantQ = l.cant*(p/100);
+    const cells = tr.querySelectorAll('td');
+    cells[5].textContent = fmt(valorQ);
+    cells[6].textContent = fmtN(cantQ);
+  });
+  const totQV = D.lineas.reduce((s,l)=>s+nv(l.valor)*(state.qnaPct[l.linea]/100),0);
+  const totQC = D.lineas.reduce((s,l)=>s+l.cant*(state.qnaPct[l.linea]/100),0);
+  const totRow = document.querySelector('#lin-tbody tr.tot-row');
+  if (totRow){
+    const cells = totRow.querySelectorAll('td');
+    cells[2].textContent = fmt(nv(D.kpis.totalValor));
+    cells[5].textContent = fmt(totQV);
+    cells[6].textContent = fmtN(totQC);
+  }
+}
+
+// ── PIE / DONUT CHARTS ───────────────────────────────────────
+function buildPieData(valueKey){
+  const named = ['Reemplazo de rodilla','Reemplazo de hombro','Biológicos','Fijación externa','Medicina deportiva','Suministros'];
+  const out = [];
+  named.forEach(n=>{
+    const l = D.lineas.find(x=>x.linea===n);
+    out.push({name:n, value:l[valueKey]});
+  });
+  const otros = D.lineas.filter(l=>!named.includes(l.linea)).reduce((s,l)=>s+l[valueKey],0);
+  out.push({name:'Otras líneas Fase 2', value:otros});
+  return out;
+}
+
+function drawDonut(svgId, legendId, data){
+  const svg = document.getElementById(svgId);
+  const total = data.reduce((s,d)=>s+d.value,0);
+  const cx=110, cy=110, r=78, rInner=46;
+  let angle = -Math.PI/2;
+  let parts = '';
+  data.forEach(d=>{
+    const frac = d.value/total;
+    const a0 = angle;
+    const a1 = angle + frac*2*Math.PI - 0.012;
+    angle += frac*2*Math.PI;
+    const x0o = cx+r*Math.cos(a0), y0o = cy+r*Math.sin(a0);
+    const x1o = cx+r*Math.cos(a1), y1o = cy+r*Math.sin(a1);
+    const x0i = cx+rInner*Math.cos(a1), y0i = cy+rInner*Math.sin(a1);
+    const x1i = cx+rInner*Math.cos(a0), y1i = cy+rInner*Math.sin(a0);
+    const large = (a1-a0)>Math.PI ? 1 : 0;
+    const col = LINE_COLOR_HEX[d.name];
+    parts += `<path d="M${x0o.toFixed(2)},${y0o.toFixed(2)} A${r},${r} 0 ${large} 1 ${x1o.toFixed(2)},${y1o.toFixed(2)}
+      L${x0i.toFixed(2)},${y0i.toFixed(2)} A${rInner},${rInner} 0 ${large} 0 ${x1i.toFixed(2)},${y1i.toFixed(2)} Z"
+      fill="${col}"><title>${d.name}: ${pct(d.value,total)}</title></path>`;
+  });
+  parts += `<text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="Inter,sans-serif" font-weight="600">Total</text>`;
+  parts += `<text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="13" fill="var(--blue-deep)" font-family="Inter,sans-serif" font-weight="800">100%</text>`;
+  svg.innerHTML = parts;
+
+  let leg = '';
+  data.forEach(d=>{
+    leg += `<div class="leg-row"><span class="leg-sw" style="background:${LINE_COLOR_HEX[d.name]}"></span>${d.name}<span class="lv">${pct(d.value,total)}</span></div>`;
+  });
+  document.getElementById(legendId).innerHTML = leg;
+}
+
+function renderDonuts(){
+  drawDonut('donut-valor','legend-valor', buildPieData('valor')); // shares are price-invariant, no factor needed
+  drawDonut('donut-cant','legend-cant', buildPieData('cant'));
+}
+
+// ── MAP SCOPE SELECT (Total / Fase 1 / Fase 2 / cada línea) ───
+(function populateMapScope(){
+  const sel = document.getElementById('map-scope');
+  D.lineas.forEach(l=>{
+    const opt = document.createElement('option');
+    opt.value = l.linea;
+    opt.textContent = l.linea + ' (' + l.fase + ')';
+    sel.appendChild(opt);
+  });
+})();
+
+// líneas incluidas según el alcance actual del mapa (para calcular Valor QNA por depto)
+function lineasForScope(scope){
+  if (scope==='total') return D.lineas.map(l=>l.linea);
+  if (scope==='f1') return D.lineas.filter(l=>l.fase==='Fase 1').map(l=>l.linea);
+  if (scope==='f2') return D.lineas.filter(l=>l.fase==='Fase 2').map(l=>l.linea);
+  return [scope];
+}
+
+function deptValue(d, metric, scope){
+  let base;
+  if (scope==='f1') base = metric==='valor' ? d.valorF1 : d.cantF1;
+  else if (scope==='f2') base = metric==='valor' ? d.valorF2 : d.cantF2;
+  else if (scope==='total') base = metric==='valor' ? d.valor : d.cant;
+  else { // specific línea
+    const cell = (D.deptLineas[d.id] || {})[scope];
+    base = cell ? cell[metric] : 0;
+  }
+  return metric==='valor' ? nv(base) : base;
+}
+function deptValorQNA(d, scope){
+  const lineas = lineasForScope(scope);
+  let sum = 0;
+  lineas.forEach(ln=>{
+    const cell = (D.deptLineas[d.id]||{})[ln];
+    if (cell) sum += nv(cell.valor) * qFrac(ln);
+  });
+  return sum;
+}
+function colorForFrac(f){
+  const c0 = [232,244,248], c1 = [11,61,94];
+  const r = Math.round(c0[0]+(c1[0]-c0[0])*f);
+  const g = Math.round(c0[1]+(c1[1]-c0[1])*f);
+  const b = Math.round(c0[2]+(c1[2]-c0[2])*f);
+  return `rgb(${r},${g},${b})`;
+}
+function renderMap(){
+  const svg = document.getElementById('colombia-map');
+  const vals = D.departamentos.map(d=>deptValue(d,state.mapMetric,state.mapScope));
+  const max = Math.max(...vals);
+  let paths = '';
+  D.departamentos.forEach(d=>{
+    const p = D.map.paths[d.id];
+    if(!p) return;
+    const v = deptValue(d,state.mapMetric,state.mapScope);
+    const frac = max>0 ? v/max : 0;
+    paths += `<path class="dept-path" data-id="${d.id}" d="${p}" fill="${colorForFrac(frac)}"/>`;
+  });
+  svg.innerHTML = paths;
+
+  const tooltip = document.getElementById('map-tooltip');
+  svg.querySelectorAll('.dept-path').forEach(el=>{
+    const d = D.departamentos.find(x=>x.id===el.dataset.id);
+    el.addEventListener('mousemove', (e)=>{
+      const v = deptValue(d,state.mapMetric,state.mapScope);
+      const label = state.mapMetric==='valor' ? fmt(v) : fmtN(v)+' cx';
+      tooltip.innerHTML = `<div>${d.nombre}${d.pctReal<100?' <span style="opacity:.7">(est.)</span>':''}</div><div class="tt-v">${label}</div>`;
+      tooltip.style.opacity=1;
+      const box = document.querySelector('.map-svg-box').getBoundingClientRect();
+      tooltip.style.left = (e.clientX-box.left+12)+'px';
+      tooltip.style.top = (e.clientY-box.top+8)+'px';
+    });
+    el.addEventListener('mouseleave', ()=>{ tooltip.style.opacity=0; });
+  });
+
+  const sel = document.getElementById('map-scope');
+  const label = sel.options[sel.selectedIndex].text;
+  const metricLbl = state.mapMetric==='valor' ? 'Valor' : 'Cirugías';
+  document.getElementById('map-scope-label').textContent = `Mostrando: ${metricLbl} por departamento — ${state.mapScope==='total'?'Total (todas las líneas)':label}`;
+}
+
+document.querySelectorAll('.map-btn[data-metric]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.map-btn[data-metric]').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    state.mapMetric = btn.dataset.metric;
+    renderMap(); renderDeptTable();
+  });
+});
+document.getElementById('map-scope').addEventListener('change', (e)=>{
+  state.mapScope = e.target.value;
+  renderMap(); renderDeptTable();
+});
+
+// ── DEPT TABLE (Valor | Valor QNA | Cirugías) ──────────────────
+function renderDeptTable(){
+  const sorted = [...D.departamentos].sort((a,b)=>deptValue(b,state.mapMetric,state.mapScope)-deptValue(a,state.mapMetric,state.mapScope));
+  let rows='';
+  sorted.forEach(d=>{
+    const v = deptValue(d,'valor',state.mapScope);
+    const vq = deptValorQNA(d, state.mapScope);
+    const c = deptValue(d,'cant',state.mapScope);
+    rows += `<div class="dt-row" data-id="${d.id}">
+      <div class="dt-name">${d.nombre}${d.pctReal<100?'<span class="dt-est">est.</span>':''}</div>
+      <div class="dt-v">${fmt(v)}</div>
+      <div class="dt-q">${fmt(vq)}</div>
+      <div class="dt-c">${fmtN(c)}</div>
+    </div>`;
+  });
+  document.getElementById('dept-rows').innerHTML = rows;
+}
+
+// ── MEDICINA DEPORTIVA / SUMINISTROS TABLES ────────────────────
+function renderServiceTables(){
+  let rows='';
+  D.medicinaDeportiva.forEach(s=>{
+    rows += `<tr><td>${s.servicio.trim()}</td><td>${fmt(nv(s.valor))}</td><td>${fmtN(s.cant)}</td></tr>`;
+  });
+  document.getElementById('md-tbody').innerHTML = rows;
+
+  let rows2='';
+  D.suministros.forEach(s=>{
+    rows2 += `<tr><td>${s.servicio.trim()}</td><td>${fmt(nv(s.valor))}</td><td>${fmtN(s.cant)}</td></tr>`;
+  });
+  document.getElementById('su-tbody').innerHTML = rows2;
+
+  let cards='';
+  const labels = {'AYUDAS MOVILIDAD':'Ayudas de movilidad','PROTESIS AMPUTADO':'Prótesis amputado','ELEMENTOS DE SOPORTE ORTOPEDICO':'Soporte ortopédico','ORTOPEDIA':'Ortopedia'};
+  D.suministrosSubcats.forEach(s=>{
+    cards += `<div style="background:var(--blue-pale);border-radius:8px;padding:.65rem .75rem">
+      <div style="font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.2rem">${labels[s.sub]||s.sub}</div>
+      <div style="font-size:.9rem;font-weight:800;color:var(--blue-deep)">${fmt(nv(s.valor))}</div>
+      <div style="font-size:.62rem;color:var(--muted)">${fmtN(s.cant)} unidades</div>
+    </div>`;
+  });
+  document.getElementById('su-subcats').innerHTML = cards;
+}
+
+// ── COBERTURA (resumen agregado de los % por línea) ────────────
+const slSav = document.getElementById('sl-sav');
+function sc(el,p,c){ el.style.background = `linear-gradient(to right,${c} 0%,${c} ${p*100}%,var(--border) ${p*100}%,var(--border) 100%)`; }
+
+function updateCoverage(){
+  const sav = parseInt(slSav.value)/100;
+  document.getElementById('disp-sav').textContent = Math.round(sav*100)+'%';
+  sc(slSav, (sav*100)/50, 'var(--green)');
+
+  const a1 = faseAgg('Fase 1'), a2 = faseAgg('Fase 2');
+  const f1v = a1.valorQ*(1-sav), f2v = a2.valorQ*(1-sav);
+  const f1s = a1.valorQ*sav, f2s = a2.valorQ*sav;
+
+  document.getElementById('cov-f1-c').textContent = fmtN(a1.cantQ)+' cx';
+  document.getElementById('cov-f1-v').textContent = fmt(f1v);
+  document.getElementById('cov-f2-c').textContent = fmtN(a2.cantQ)+' cx';
+  document.getElementById('cov-f2-v').textContent = fmt(f2v);
+
+  const totC = a1.cantQ+a2.cantQ, totV = f1v+f2v, totS = f1s+f2s;
+  document.getElementById('cov-tot-c').textContent = fmtN(totC);
+  document.getElementById('cov-tot-v').textContent = fmt(totV);
+  document.getElementById('cov-tot-s').textContent = fmt(totS);
+  document.getElementById('cov-tot-p').textContent = pct(totC, D.kpis.totalCant);
+}
+slSav.addEventListener('input', updateCoverage);
+
+// ── SOBRECOSTO (overcost) SLIDER — master re-render ─────────
+const slOC = document.getElementById('sl-oc');
+function renderAllValores(){
+  renderContrast();
+  renderKpis();
+  renderLineasTable();
+  renderMap();
+  renderDeptTable();
+  renderServiceTables();
+  updateCoverage();
+}
+slOC.addEventListener('input', ()=>{
+  const oc = parseInt(slOC.value)/100;
+  state.priceFactor = 1+oc;
+  document.getElementById('disp-oc').textContent = Math.round(oc*100)+'%';
+  sc(slOC, oc, 'var(--amber)');
+  renderAllValores();
+});
+
+// ── INITIAL RENDER ───────────────────────────────────────────
+sc(slOC, (parseInt(slOC.value))/100, 'var(--amber)');
+renderDonuts();
+renderAllValores();
+
+// ── SCROLL SPY ───────────────────────────────────────────────
+const secs=document.querySelectorAll('section[id]');
+const links=document.querySelectorAll('.sb-link');
+const spy=new IntersectionObserver(entries=>{
+  entries.forEach(x=>{if(x.isIntersecting){
+    links.forEach(l=>l.classList.remove('active'));
+    const a=document.querySelector(`.sb-link[href="#${x.target.id}"]`);
+    if(a)a.classList.add('active');
+  }});
+},{threshold:.3});
+secs.forEach(s=>spy.observe(s));
+
+</script>
+</body>
+</html>
